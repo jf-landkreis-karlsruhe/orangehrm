@@ -1,0 +1,32 @@
+In der Dienststellung seit                                               à  Eintrittsdatum
+
+Eintritt in die JF /FF:                                                          à  Custom Field                                                                                                                           
+
+Eintritt in die Aktive FF                                                    à Custom Field                                                                                                              
+
+STart mitarbeit                                                                   à  Vertragsbeginn
+
+Ende MItarbeit                                                                   à  Vertragsende
+
+Filliale                                                                                    à  Feuerwehr Karlsbad
+
+Beförderungen                                                                   à  Weglassen
+
+                                                                                                 à  Qualifikationen --> Lizenz
+
+Dienstgrad                                                                          à  Custom Field
+
+Erhalten Ehrungen (Was als Auswahlliste, Datum)                                                               à  Qualifikationen  --> Fertigkeit / Projekterfahrung
+
+Lehrgänge                                                                            à  Qualifikationen --> Aus und Weiterbildung
+
+Überörtliche Tätigkeiten                                                 à  Mitgliedschaften
+
+                                                                                                à  Qualifikationen  --> Fertigkeit
+
+Juleica gültig bis?                                                             à Offen
+
+Führungszeugnis gültig bis?                                         à Offen
+
+Fortbildung sexualisierte Gewalt bis?                       à Offen
+
