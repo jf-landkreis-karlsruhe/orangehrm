@@ -59,14 +59,14 @@ zum Code für die Prüfung nötig ist, ist er genannt.
 ### Module (`AC-MO`)
 
 - **AC-MO1:** Nach der Migration SOLLEN die Module Urlaub (`leave`), Zeit (`time`, inkl.
-  Anwesenheit), Recruiting (`recruitment`), Leistung (`performance`), Spesen (`claim`),
-  Buzz (`buzz`) und Mobil (`mobile`) deaktiviert sein, wie wenn ein Admin sie unter
+  Anwesenheit), Recruiting (`recruitment`), Leistung (`performance`), Spesen (`claim`) und
+  Buzz (`buzz`) deaktiviert sein, wie wenn ein Admin sie unter
   Admin → Konfiguration → Module ausschaltet.
 - **AC-MO2:** Die deaktivierten Module SOLLEN weder im Hauptmenü noch im Dashboard
   erscheinen. Ihre Seiten und APIs SOLLEN nicht erreichbar sein (Verhalten wie beim
   Ausschalten über die Oberfläche).
-- **AC-MO3:** WÄHREND das Modul Mobil deaktiviert ist, SOLL eine Anmeldung über die
-  OrangeHRM-Mobil-App nicht möglich sein.
+- **AC-MO3:** Das Modul Mobil (`mobile`) SOLL aktiviert bleiben. Eine Anmeldung über die
+  OrangeHRM-Mobil-App SOLL nach der Migration weiterhin möglich sein (K5).
 - **AC-MO4:** Die Module Verzeichnis (`directory`) und Wartung (`maintenance`) SOLLEN
   aktiviert bleiben und funktionieren, ebenso Admin, PIM und Dashboard.
 - **AC-MO5:** Ein zwischengespeichertes Menü SOLL nach der Migration verworfen werden,
@@ -180,6 +180,12 @@ zum Code für die Prüfung nötig ist, ist er genannt.
   `job_custom_fields` und SOLL von der Migration nicht verändert werden.
 - **AC-BF5:** FALLS ein benutzerdefiniertes Feld mit gleichem Namen im gleichen Reiter schon
   existiert, DANN SOLL die Migration es nicht erneut anlegen.
+- **AC-BF6:** FALLS für die noch fehlenden Felder aus AC-BF1 nicht genug freie Plätze
+  vorhanden sind (OrangeHRM erlaubt höchstens 10 benutzerdefinierte Felder), DANN SOLL die
+  Migration abbrechen, bevor sie ein Feld anlegt. Die Fehlermeldung SOLL die Zahl der
+  benötigten und der freien Plätze nennen. Die Version SOLL dann nicht auf die Version
+  dieser Migration gesetzt werden, sodass ein erneuter `upgrade:run` nach dem Freiräumen
+  die Migration nachholt.
 
 ### Berichtsarten (`AC-BA`)
 
@@ -192,8 +198,8 @@ zum Code für die Prüfung nötig ist, ist er genannt.
 
 ### Übersetzungen (`AC-UE`)
 
-- **AC-UE1:** Die Migration SOLL deutsche Übersetzungen (Sprache `de`) nach einer
-  Begriffsliste setzen. Die Begriffsliste umfasst mindestens:
+- **AC-UE1:** Die Migration SOLL deutsche Übersetzungen (Sprache `de`) nach dieser
+  Begriffsliste setzen:
 
   | Englisch (Quelle) | Deutsch (Upstream, sinngemäß) | Deutsch (neu) |
   |---|---|---|
@@ -209,9 +215,11 @@ zum Code für die Prüfung nötig ist, ist er genannt.
 
   Die Begriffe gelten sinngemäß auch in zusammengesetzten Texten (z. B. „Employee Name“,
   „Add Employee“, „Employee List“) und in Plural-, Fall- und Wortbildungsformen.
-- **AC-UE2:** Die Migration SOLL fehlende deutsche Übersetzungen der sichtbaren Bereiche
-  ergänzen: Login, PIM, Verzeichnis, Admin sowie die übergreifenden Texte (Menü, Kopfzeile,
-  Schaltflächen, Validierungsmeldungen).
+- **AC-UE2:** Die Migration SOLL alle fehlenden deutschen Übersetzungen der Bereiche Login,
+  PIM, Verzeichnis und Admin sowie der übergreifenden Texte (Menü, Kopfzeile,
+  Schaltflächen, Validierungsmeldungen) ergänzen, unabhängig davon, ob ein Text in der
+  aktuellen Konfiguration sichtbar ist. Texte mit Begriffen aus AC-UE1 verwenden dabei die
+  neuen Begriffe.
 - **AC-UE3:** FALLS für einen Text bereits eine deutsche Übersetzung existiert, DANN SOLL die
   Migration sie mit dem Wert aus der Begriffsliste überschreiben. (Der vorhandene
   `TranslationHelper` fügt nur fehlende Übersetzungen ein; das reicht nicht.)
@@ -236,6 +244,11 @@ zum Code für die Prüfung nötig ist, ist er genannt.
 - Konfiguration, die ein Admin nach der Migration in der Oberfläche ändert, beim nächsten
   Upgrade wiederherstellen.
 - Übersetzungen der abgeschalteten Module.
+- Weitere Begriffe über die Liste in AC-UE1 hinaus. Sie folgen später mit einer eigenen
+  Spec bzw. Migration.
+- Weitere Stellen mit Daten der ausgeblendeten Reiter, etwa Admin → Qualifikationen →
+  Mitgliedschaften oder die PIM-Berichtsfelder zu Gehalt, Notfallkontakten usw.
+- Das Modul Mobil abschalten (siehe AC-MO3).
 
 ## Randbedingungen
 
@@ -260,22 +273,13 @@ zum Code für die Prüfung nötig ist, ist er genannt.
   benutzerdefinierte Felder; Eingaben werden nicht als Datum geprüft.
 - **Dienstgrad-Liste nahe am Längenlimit** (betrifft AC-BF2): Weitere Werte passen nur
   begrenzt (29 Zeichen Reserve bis 250).
+- **„Gemeinde“ doppelt belegt** (betrifft AC-UE1): „Filiale“ wird zu „Gemeinde“,
+  „Organisationseinheit“ zu „Gemeinde/Arbeitskreis“. Beide Begriffe enthalten „Gemeinde“;
+  das ist so gewollt.
 
 ## Offene Fragen
 
 <!-- Muss leer sein, bevor die Spec freigegeben wird. Für jede Frage: festschreiben
      als Soll, oder als bekannter Mangel in die Nicht-Ziele / eine spätere Spec. -->
 
-- **Vollständige Begriffsliste** (AC-UE1): Die Tabelle ist ein Mindestumfang. Wer legt die
-  vollständige Liste fest, und wo liegt sie (z. B. als YAML neben der Migration)?
-- **„Organisationseinheit“** (AC-UE1): Bleibt es bei „Gemeinde/Arbeitskreis“, oder ein
-  neutraler Begriff wie „Einheit“? „Filiale“ (Location) und „Organisationseinheit“ würden
-  sonst beide „Gemeinde“ enthalten.
-- **Umfang der fehlenden Texte** (AC-UE2): Alle fehlenden Texte der genannten Bereiche oder
-  nur die tatsächlich sichtbaren?
-- **Freie Plätze für benutzerdefinierte Felder** (AC-BF1): OrangeHRM erlaubt höchstens 10.
-  Was soll passieren, wenn auf einem System weniger als 4 Plätze frei sind: Migration
-  bricht mit Fehler ab, oder legt an, was passt, und meldet den Rest?
-- **Rechte für weitere abhängige Funktionen** (AC-RE1): Sollen auch Admin → Qualifikationen
-  → Mitgliedschaften und die PIM-Berichtsfelder zu Gehalt, Notfallkontakten usw.
-  ausgeblendet werden, oder bleibt das außerhalb dieser Spec?
+Keine.
