@@ -125,8 +125,10 @@ Betroffene Tabellen (nur Stammdaten und Konfiguration, keine Personendaten): `oh
    - Der Lang-String wird über `unitId` und Gruppe aufgelöst
      (`LangStringHelper::getLangStringIdByUnitIdAndGroup`). Fehlt er, bricht der Helper wie
      Upstream mit einer Exception ab. Das fängt Tippfehler im YAML ab.
-   - Für Sprache `de` aktualisiert er `value` (mit `translated = 1`) oder fügt die Übersetzung
-     ein. Andere Sprachen fasst er nicht an (AC-UE6).
+   - Für Sprache `de` aktualisiert er `value` oder fügt die Übersetzung ein, jeweils mit
+     `customized = 1` und `modified_at`. (Die Spalte `translated` gibt es seit 5.2 nicht mehr.
+     `customized` schützt die Texte davor, dass Upstream-Migrationen sie über
+     `deleteNonCustomizedLangStrings()` löschen.) Andere Sprachen fasst er nicht an (AC-UE6).
    - Ein eigener Ordner `installer/Util/Fork/` hält Merge-Konflikte mit Upstream klein und lässt
      sich in späteren Begriffs-Migrationen wiederverwenden.
 
@@ -211,14 +213,14 @@ Betroffene Tabellen (nur Stammdaten und Konfiguration, keine Personendaten): `oh
 
 ## Aufgaben
 
-- [ ] **T1:** Migration anlegen und Version anheben: `installer/Migration/V5_9_0_1/Migration.php`
+- [x] **T1:** Migration anlegen und Version anheben: `installer/Migration/V5_9_0_1/Migration.php`
   mit leerem `up()` und `getVersion(): '5.9.0.1'`, Eintrag `'5.9.0.1'` als letzter Schlüssel in
   `MIGRATIONS_MAP` (mit Fork-Kommentar). Dazu `Config::PRODUCT_VERSION`, `build/build.xml` und
   `AboutOrganizationTestCase.yaml` auf `5.9.0.1`. Neuer `MigrationMapTest`: letzter Map-Schlüssel
   = `Config::PRODUCT_VERSION` = `getVersion()` der letzten Migrationsklasse. Prüfung:
   `make test-php ARGS="--filter 'MigrationMapTest|AboutOrganization'"`.
   Erfüllt AC-G1, AC-G2, AC-G6.
-- [ ] **T2:** Test-Gerüst: `MigrationTest.php` mit anonymer Unterklasse (eigenes
+- [x] **T2:** Test-Gerüst: `MigrationTest.php` mit anonymer Unterklasse (eigenes
   `getConnection()`) und `fixtures/MigrationTest.yaml` im Upstream-Ausgangszustand:
   - `Module` (alle Module aktiv);
   - `UserRole` (Admin, ESS, Supervisor);
@@ -231,19 +233,19 @@ Betroffene Tabellen (nur Stammdaten und Konfiguration, keine Personendaten): `oh
   - `DisplayFieldGroup` „Custom Fields“ und `ReportGroup` `pim`.
 
   Hilfsmethode `runMigration()`. Erfüllt noch kein AC (Grundlage für T3–T11).
-- [ ] **T3:** Module abschalten: `leave`, `time`, `attendance`, `recruitment`,
+- [x] **T3:** Module abschalten: `leave`, `time`, `attendance`, `recruitment`,
   `recruitmentApply`, `performance`, `claim`, `buzz` auf `status = 0`. Dazu `can_read = 0` für
   `dashboard_leave_widget`, `dashboard_time_widget` und `dashboard_buzz_widget`. Test: Status
   dieser Module 0; `mobile`, `directory`, `maintenance`, `admin`, `pim`, `dashboard` weiter 1;
   Widget-Rechte 0. Erfüllt AC-MO1, AC-MO2, AC-MO3, AC-MO4.
-- [ ] **T4:** `MenuCacheVersionSubscriber` bauen und in `CorePluginConfiguration` registrieren.
+- [x] **T4:** `MenuCacheVersionSubscriber` bauen und in `CorePluginConfiguration` registrieren.
   Unit-Test mit gemocktem `AuthUser`, `ConfigService`, `MenuService` und `PIMLeftMenuService`:
   - abweichende Version → beide Caches verworfen, neue Version in der Session;
   - gleiche Version → nichts passiert;
   - nicht angemeldet → nichts passiert.
 
   Erfüllt AC-MO5 (und den Cache-Teil von AC-RE2).
-- [ ] **T5:** Reiter-Rechte entziehen: alle Rechte = 0 auf allen Zeilen der 18 Datengruppen aus
+- [x] **T5:** Reiter-Rechte entziehen: alle Rechte = 0 auf allen Zeilen der 18 Datengruppen aus
   AC-RE1 und der sechs API-Datengruppen (Entscheidung 3). Tests:
   - in `ohrm_user_role_data_group` keine Zeile dieser Gruppen mit einem Recht ≠ 0;
   - Rechte auf `personal_*`, `contact_*`, `job_*`, `supervisor`/`subordinates` und
@@ -252,7 +254,7 @@ Betroffene Tabellen (nur Stammdaten und Konfiguration, keine Personendaten): `oh
     liefert für Admin, ESS und Supervisor (self und fremd) `canRead() === false`.
 
   Erfüllt AC-RE1, AC-RE2, AC-RE3, AC-RE4.
-- [ ] **T6:** Nachweise: `can_create/update/delete = 0` für `ESS` und `Supervisor` auf
+- [x] **T6:** Nachweise: `can_create/update/delete = 0` für `ESS` und `Supervisor` auf
   `qualification_license` und `apiv2_pim_employee_license`. Tests:
   - ESS/Supervisor (self und Untergebene) nur Leserecht;
   - Admin weiter volle Rechte;
@@ -260,21 +262,21 @@ Betroffene Tabellen (nur Stammdaten und Konfiguration, keine Personendaten): `oh
     API-Gruppen unverändert.
 
   Erfüllt AC-NW1, AC-NW3, AC-NW4, AC-NW5.
-- [ ] **T7:** `EmployeeLicense.vue` rechteabhängig machen:
+- [x] **T7:** `EmployeeLicense.vue` rechteabhängig machen:
   - `ProfileActionHeader` mit `:action-button-shown="$can.create('qualification_license')"`;
   - Tabelle `:selectable="$can.delete(...)"`;
   - Spalte „Aktionen“ wie in `EmployeeSupervisors.vue` als computed `tableHeaders`, Edit/Delete
     nur bei `$can.update/delete`.
 
   Prüfung: `make lint-js`, Sichtprüfung als ESS und Admin in T13. Erfüllt AC-NW2.
-- [ ] **T8:** Stammlisten anlegen, falls nicht vorhanden: 4 × `ohrm_education`, 8 × `ohrm_skill`,
+- [x] **T8:** Stammlisten anlegen, falls nicht vorhanden: 4 × `ohrm_education`, 8 × `ohrm_skill`,
   3 × `ohrm_license`, „Amtswechsel“ in `ohrm_emp_termination_reason`. Tests:
   - jeder Eintrag genau einmal;
   - ein in der Fixture vorab angelegter, gleichnamiger Eintrag wird nicht doppelt angelegt;
   - „Other“ und „Retired“ samt IDs unverändert.
 
   Erfüllt AC-SL1, AC-SL2, AC-SL3, AC-SL4, AC-SL5, AC-SL6.
-- [ ] **T9:** Benutzerdefinierte Felder:
+- [x] **T9:** Benutzerdefinierte Felder:
   - Platzprüfung als erster Schritt in `up()`;
   - Anlegen der vier Felder mit kleinster freier `field_num` und Display-Field;
   - Dienstgrad-`extra_data` als Konstante (`implode(',', DIENSTGRADE)`).
@@ -289,11 +291,11 @@ Betroffene Tabellen (nur Stammdaten und Konfiguration, keine Personendaten): `oh
   - Rechte auf `job_custom_fields` unverändert.
 
   Erfüllt AC-BF1, AC-BF2, AC-BF4, AC-BF5, AC-BF6 (AC-BF3 über T13).
-- [ ] **T10:** Berichtsarten „Gemeinde“ und „Arbeitskreis“ in `ohrm_emp_reporting_method`
+- [x] **T10:** Berichtsarten „Gemeinde“ und „Arbeitskreis“ in `ohrm_emp_reporting_method`
   anlegen, falls nicht vorhanden. Test: beide genau einmal, „Direct“ und „Indirect“ unverändert,
   keine Änderung an `ohrm_user_role_data_group` durch diesen Schritt. Erfüllt AC-BA1, AC-BA3
   (AC-BA2 über T13).
-- [ ] **T11:** `installer/Util/Fork/TranslationUpsertHelper` bauen, Cache leeren und in `up()`
+- [x] **T11:** `installer/Util/Fork/TranslationUpsertHelper` bauen, Cache leeren und in `up()`
   einhängen. `MigrationTranslationTest` lädt `LangString.yaml` (Core-Fixture) sowie
   `I18NLanguage` (`de`, `fr`) mit je einer vorhandenen Übersetzung. Tests:
   - vorhandene `de`-Übersetzung wird überschrieben;
@@ -305,7 +307,7 @@ Betroffene Tabellen (nur Stammdaten und Konfiguration, keine Personendaten): `oh
     `CacheService::getCache()->hasItem`).
 
   Erfüllt AC-UE3, AC-UE4, AC-UE6.
-- [ ] **T12:** Übersetzungsinhalt erstellen:
+- [x] **T12:** Übersetzungsinhalt erstellen:
   1. Per SQL gegen frisch installierte 5.9-DB alle Lang-Strings der Gruppen
      `general`/`auth`/`pim`/`admin` mit englischem Wert und vorhandener `de`-Übersetzung
      exportieren.
@@ -350,6 +352,12 @@ Betroffene Tabellen (nur Stammdaten und Konfiguration, keine Personendaten): `oh
 
   Erfüllt AC-G3, AC-G4, AC-G5, AC-MO2, AC-MO3, AC-RE2, AC-RE3, AC-NW2, AC-NW3, AC-BF3, AC-BA2,
   AC-UE5.
+
+  *Stand 2026-12-01:* Schritt 1 umgesetzt (`MigrationTest::testRunTwiceIsIdempotent`). Schritte 2–6
+  sind offen: Die Umsetzung lief in einer Umgebung ohne Docker und PHP, daher konnten weder
+  `make test-php`, `make lint-php`/`fix-php` noch der Upgrade-Lauf, die Sichtprüfung und die
+  OpenAPI-Prüfung ausgeführt werden. Geprüft wurden nur PHP-Syntax (Parser) und ESLint für
+  `EmployeeLicense.vue`.
 
 ## Abdeckung
 
