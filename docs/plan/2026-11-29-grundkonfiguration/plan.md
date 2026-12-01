@@ -353,11 +353,14 @@ Betroffene Tabellen (nur Stammdaten und Konfiguration, keine Personendaten): `oh
   Erfüllt AC-G3, AC-G4, AC-G5, AC-MO2, AC-MO3, AC-RE2, AC-RE3, AC-NW2, AC-NW3, AC-BF3, AC-BA2,
   AC-UE5.
 
-  *Stand 2026-12-01:* Schritt 1 umgesetzt (`MigrationTest::testRunTwiceIsIdempotent`). Schritte 2–6
-  sind offen: Die Umsetzung lief in einer Umgebung ohne Docker und PHP, daher konnten weder
-  `make test-php`, `make lint-php`/`fix-php` noch der Upgrade-Lauf, die Sichtprüfung und die
-  OpenAPI-Prüfung ausgeführt werden. Geprüft wurden nur PHP-Syntax (Parser) und ESLint für
-  `EmployeeLicense.vue`.
+  *Stand 2026-12-01:* Schritt 1 umgesetzt (`MigrationTest::testRunTwiceIsIdempotent`). Schritt 2:
+  `make test-php` nach frischem Test-DB-Aufbau lief mit 5270 Tests; die Migration lief bei der
+  Installation durch (Core-Fixtures zeigen u. a. `leave` mit `status: false`), alle neuen Tests
+  grün. Einziger Fehler: `WorkspaceNotificationLogDaoTest` wegen eines fehlenden
+  Doctrine-Proxys für die Upstream-5.9-Entity `WorkspaceNotificationRegistration` (veraltete
+  Proxies in `src/config/proxy/`, unabhängig von dieser Änderung; behebt
+  `bin/console orm:generate-proxies` in `make shell-php`). Schritte 3–6 (Upgrade-Lauf,
+  Sichtprüfung, Lint, OpenAPI-Prüfung) sind offen.
 
 ## Abdeckung
 
