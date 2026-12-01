@@ -32,7 +32,10 @@
       @close="onEditModalClose"
     ></edit-license>
     <div class="orangehrm-horizontal-padding orangehrm-vertical-padding">
-      <profile-action-header @click="onClickAdd">
+      <profile-action-header
+        :action-button-shown="$can.create(`qualification_license`)"
+        @click="onClickAdd"
+      >
         {{ $t('pim.license') }}
       </profile-action-header>
     </div>
@@ -45,9 +48,9 @@
     <div class="orangehrm-container">
       <oxd-card-table
         v-model:selected="checkedItems"
-        :headers="headers"
+        :headers="tableHeaders"
         :items="items?.data"
-        :selectable="true"
+        :selectable="$can.delete(`qualification_license`)"
         :clickable="false"
         :loading="isLoading"
         :disabled="isDisabled"
@@ -161,28 +164,6 @@ export default {
           title: this.$t('general.expiry_date'),
           style: {flex: 1},
         },
-        {
-          name: 'actions',
-          slot: 'action',
-          title: this.$t('general.actions'),
-          style: {'flex-basis': '10em'},
-          cellType: 'oxd-table-cell-actions',
-          cellConfig: {
-            delete: {
-              onClick: this.onClickDelete,
-              component: 'oxd-icon-button',
-              props: {
-                name: 'trash',
-              },
-            },
-            edit: {
-              onClick: this.onClickEdit,
-              props: {
-                name: 'pencil-fill',
-              },
-            },
-          },
-        },
       ],
       checkedItems: [],
       showSaveModal: false,
@@ -194,6 +175,36 @@ export default {
   computed: {
     isDisabled() {
       return this.showSaveModal || this.showEditModal;
+    },
+    tableHeaders() {
+      const headerActions = {
+        name: 'actions',
+        slot: 'action',
+        title: this.$t('general.actions'),
+        style: {'flex-basis': '10em'},
+        cellType: 'oxd-table-cell-actions',
+        cellConfig: {},
+      };
+      if (this.$can.delete(`qualification_license`)) {
+        headerActions.cellConfig.delete = {
+          onClick: this.onClickDelete,
+          component: 'oxd-icon-button',
+          props: {
+            name: 'trash',
+          },
+        };
+      }
+      if (this.$can.update(`qualification_license`)) {
+        headerActions.cellConfig.edit = {
+          onClick: this.onClickEdit,
+          props: {
+            name: 'pencil-fill',
+          },
+        };
+      }
+      return Object.keys(headerActions.cellConfig).length > 0
+        ? this.headers.concat([headerActions])
+        : this.headers;
     },
   },
 
