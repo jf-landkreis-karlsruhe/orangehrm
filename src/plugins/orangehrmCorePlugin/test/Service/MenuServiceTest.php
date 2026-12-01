@@ -33,6 +33,7 @@ use OrangeHRM\Framework\Http\Request;
 use OrangeHRM\Framework\Http\RequestStack;
 use OrangeHRM\Framework\Services;
 use OrangeHRM\I18N\Service\I18NHelper;
+use OrangeHRM\ORM\Doctrine;
 use OrangeHRM\Pim\Service\EmployeeService;
 use OrangeHRM\Tests\Util\KernelTestCase;
 use OrangeHRM\Tests\Util\Mock\MockAuthUser;
@@ -49,6 +50,9 @@ class MenuServiceTest extends KernelTestCase
     public static function setUpBeforeClass(): void
     {
         TestDataService::populate(Config::get(Config::TEST_DIR) . '/phpunit/fixtures/MenuItem.yaml', true);
+        // Fork: the generated core fixture reflects the installed DB, where migration 5.9.0.1 switches
+        // off several modules. These tests cover the upstream menu, so enable all modules again.
+        Doctrine::getEntityManager()->getConnection()->executeStatement('UPDATE ohrm_module SET status = 1');
         TestDataService::populate(
             Config::get(Config::PLUGINS_DIR) . '/orangehrmCorePlugin/test/fixtures/MenuService.yaml',
             true

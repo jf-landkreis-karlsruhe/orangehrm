@@ -78,6 +78,9 @@ class AppSetupUtility
         '5.8.1.1' => \OrangeHRM\Installer\Migration\V5_8_1_1\Migration::class,
         '5.8.1' => \OrangeHRM\Installer\Migration\V5_8_1\Migration::class,
         '5.9' => \OrangeHRM\Installer\Migration\V5_9_0\Migration::class,
+        // Fork migration: base configuration of the Personenregister (modules, tabs, permissions,
+        // master lists, custom fields, reporting methods, German terms). Keep it after `5.9`.
+        '5.9.0.1' => \OrangeHRM\Installer\Migration\V5_9_0_1\Migration::class,
     ];
 
     public const INSTALLATION_DB_TYPE_NEW = 'new';
