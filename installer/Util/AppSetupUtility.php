@@ -81,6 +81,9 @@ class AppSetupUtility
         // Fork migration: base configuration of the Personenregister (modules, tabs, permissions,
         // master lists, custom fields, reporting methods, German terms). Keep it after `5.9`.
         '5.9.0.1' => \OrangeHRM\Installer\Migration\V5_9_0_1\Migration::class,
+        // Fork migration: German labels for education fields (Lehrgang, Sonstiger Lehrgang).
+        // Keep it after `5.9.0.1`.
+        '5.9.0.2' => \OrangeHRM\Installer\Migration\V5_9_0_2\Migration::class,
     ];
 
     public const INSTALLATION_DB_TYPE_NEW = 'new';

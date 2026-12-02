@@ -175,17 +175,17 @@ angefasst.
 
 ## Aufgaben
 
-- [ ] **T1:** `installer/Util/Fork/TranslationCacheHelper.php` anlegen (GPL-Header wie die
+- [x] **T1:** `installer/Util/Fork/TranslationCacheHelper.php` anlegen (GPL-Header wie die
   übrigen Fork-Dateien, Namespace `OrangeHRM\Installer\Util\Fork`). `V5_9_0_1\Migration` auf
   den Helfer umstellen, die private Methode und nicht mehr benötigte Imports entfernen.
   Prüfen: `make test-php ARGS="--filter 'V5_9_0_1'"` grün, insbesondere
   `testClearsGermanTranslationCache`. (AC-MG2)
-- [ ] **T2:** `installer/Migration/V5_9_0_2/translation/de.yaml` mit genau den zwei Einträgen
+- [x] **T2:** `installer/Migration/V5_9_0_2/translation/de.yaml` mit genau den zwei Einträgen
   aus AC-MG1 und `installer/Migration/V5_9_0_2/Migration.php` anlegen (Entscheidung 7).
   Prüfen: `php -l` in `make shell-php`, Klasse per Composer-Autoload auffindbar
   (`installer/` ist bereits gemappt, wie bei `V5_9_0_1`). (AC-MG1, AC-MG2, AC-BS1, AC-BS2,
   AC-BS3)
-- [ ] **T3:** `test/Migration/V5_9_0_2/MigrationTranslationTest.php` mit Fixture anlegen.
+- [x] **T3:** `test/Migration/V5_9_0_2/MigrationTranslationTest.php` mit Fixture anlegen.
   Testfälle:
   - `testSetsBothTranslations`: ohne vorherige `de`-Werte stehen danach „Lehrgang“ und
     „Bezeichnung (bei Sonstiger Lehrgang)“ in der DB, `customized = 1`.
@@ -200,24 +200,24 @@ angefasst.
   - `testVersion`: `getVersion()` = `'5.9.0.2'`.
 
   Prüfen: `make test-php ARGS="--filter 'V5_9_0_2'"` grün. (AC-MG6, AC-BS3, AC-BS4, AC-MG1)
-- [ ] **T4:** `'5.9.0.2'` mit Kommentar ans Ende von `AppSetupUtility::MIGRATIONS_MAP`
+- [x] **T4:** `'5.9.0.2'` mit Kommentar ans Ende von `AppSetupUtility::MIGRATIONS_MAP`
   hängen. Version in `Config::PRODUCT_VERSION`, `build/build.xml` und
   `AboutOrganizationTestCase.yaml` auf `5.9.0.2` setzen. `MigrationMapTest` anpassen
   (Entscheidung 8): letzter Schlüssel und Klasse, Reihenfolge `5.9` < `5.9.0.1` < `5.9.0.2`,
   `getVersionsInRange('5.9.0.1', null, false) === ['5.9.0.2']`. Prüfen:
   `make test-php ARGS="--filter 'MigrationTranslation|MigrationMap|AboutOrganization'"`
   grün. (AC-MG3, AC-MG4, AC-MG5, AC-MG7)
-- [ ] **T5:** `EmployeePersonalDetails.vue` umbauen (Entscheidungen 1–3): Felder aus AC-PD1
+- [x] **T5:** `EmployeePersonalDetails.vue` umbauen (Entscheidungen 1–3): Felder aus AC-PD1
   entfernen, SSN/SIN ins Personalnummer-Grid ziehen, leere Grids entfernen, Fallback in
   `updateModel()` ergänzen. Payload in `onSave` unverändert lassen. Prüfen: `make lint-js`
   grün. Sichtprüfung erfolgt in T10. (AC-PD1, AC-PD2, AC-PD3, AC-PD4)
-- [ ] **T6:** In `SaveSkill.vue` und `EditSkill.vue` das Grid-Item „Jahre Erfahrung“
+- [x] **T6:** In `SaveSkill.vue` und `EditSkill.vue` das Grid-Item „Jahre Erfahrung“
   entfernen, in `EmployeeSkills.vue` den Header `yearsOfExperience` entfernen. Prüfen:
   `make lint-js` grün. (AC-EH1, AC-EH2, AC-EH3)
-- [ ] **T7:** In `SaveEducation.vue` und `EditEducation.vue` die Grid-Items `major` und
+- [x] **T7:** In `SaveEducation.vue` und `EditEducation.vue` die Grid-Items `major` und
   `score` entfernen, in `EmployeeEducation.vue` den Header `score` entfernen. Prüfen:
   `make lint-js` grün. (AC-LG1, AC-LG2, AC-LG3)
-- [ ] **T8:** In `EmployeeQualifications.vue` `<employee-languages>`, den Import und die
+- [x] **T8:** In `EmployeeQualifications.vue` `<employee-languages>`, den Import und die
   Komponentenregistrierung entfernen (Entscheidung 5). Prüfen: `make lint-js` grün.
   (AC-SP1)
 - [ ] **T9:** Qualitäts-Gates: `make fix-php` und `make fix-js` (danach kein Diff),

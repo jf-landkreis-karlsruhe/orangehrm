@@ -20,9 +20,7 @@
 namespace OrangeHRM\Installer\Migration\V5_9_0_1;
 
 use Doctrine\DBAL\Connection;
-use OrangeHRM\Config\Config;
-use OrangeHRM\Core\Service\CacheService;
-use OrangeHRM\I18N\Service\I18NService;
+use OrangeHRM\Installer\Util\Fork\TranslationCacheHelper;
 use OrangeHRM\Installer\Util\Fork\TranslationUpsertHelper;
 use OrangeHRM\Installer\Util\V1\AbstractMigration;
 use RuntimeException;
@@ -197,7 +195,7 @@ class Migration extends AbstractMigration
         $this->createCustomFields($missingCustomFields);
 
         $this->getTranslationUpsertHelper()->upsertTranslations(__DIR__, self::TRANSLATION_LANGUAGE);
-        $this->clearTranslationCache(self::TRANSLATION_LANGUAGE);
+        TranslationCacheHelper::clearTranslationCache(self::TRANSLATION_LANGUAGE);
     }
 
     /**
@@ -501,21 +499,6 @@ class Migration extends AbstractMigration
             ->setParameter('meta', 0)
             ->setParameter('className', 'OrangeHRM\Core\Report\DisplayField\GenericBasicDisplayField')
             ->executeStatement();
-    }
-
-    /**
-     * Same as `I18NService::cleanCacheByLangCode()`, without the service container.
-     * Skipped if the cache directory does not exist yet (fresh install), so the installer does
-     * not create cache directories with the wrong owner.
-     *
-     * @param string $langCode
-     */
-    private function clearTranslationCache(string $langCode): void
-    {
-        if (!is_dir(Config::get(Config::CACHE_DIR) . DIRECTORY_SEPARATOR . 'orangehrm')) {
-            return;
-        }
-        CacheService::getCache()->clear(I18NService::CORE_I18N_CACHE_KEY_PREFIX . ".$langCode");
     }
 
     /**

@@ -15,7 +15,7 @@ GetOne:
     data:
       companyName: 'Orange HRM'
       productName: 'OrangeHRM OS'
-      version: '5.9.0.1'
+      version: '5.9.0.2'
       numberOfActiveEmployee: 3
       numberOfPastEmployee: 0
     meta: [ ]
