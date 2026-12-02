@@ -37,13 +37,9 @@ dort der Freitext für „Sonstiger Lehrgang“ steht.
 - **Die Formular-Modelle bleiben vollständig.** Ausgeblendete Felder bleiben im
   Datenmodell der Komponente und werden beim Speichern so übertragen wie bisher. Ein
   vorhandener Wert wird also weder geleert noch überschrieben.
-- **Die Umbenennungen sind reine deutsche Übersetzungen.** Sie werden in die
-  Übersetzungsdatei der noch nicht veröffentlichten Fork-Migration `5.9.0.1` aufgenommen
-  (`installer/Migration/V5_9_0_1/translation/de.yaml`). Es gibt keine neue Migration und
-  keine Versionsanhebung. Voraussetzung: `5.9.0.1` ist auf keinem zu erhaltenden System
-  gelaufen (Stand heute: nur auf dem Branch `reconfigure-by-migration`, nicht auf `main`,
-  ungetaggt). FALLS `5.9.0.1` vor der Umsetzung doch veröffentlicht wird, DANN gehören die
-  Übersetzungen in eine neue Migration `5.9.0.2` nach den Regeln in `AGENTS.md`.
+- **Die Umbenennungen sind reine deutsche Übersetzungen** und kommen über eine **neue
+  Fork-Migration `5.9.0.2`**. Die Migration `5.9.0.1` ist bereits veröffentlicht und wird
+  nicht verändert, weil sie auf bestehenden Systemen nicht erneut läuft.
 
 ## Akzeptanzkriterien
 
@@ -110,25 +106,64 @@ Oberflächensprache, sofern nicht anders angegeben.
 - **AC-BS2:** Die deutsche Übersetzung von `pim.institute` (bisher „Institut“) SOLL
   „Bezeichnung (bei Sonstiger Lehrgang)“ lauten. Der Schlüssel wird nur im
   PIM-Lehrgangsdialog verwendet.
-- **AC-BS3:** Beide Einträge SOLLEN in `installer/Migration/V5_9_0_1/translation/de.yaml`
-  stehen und wie die übrigen Einträge dort per Upsert vorhandene deutsche Übersetzungen
-  überschreiben (AC-UE3 der Grundkonfiguration). Der Übersetzungs-Cache wird wie bisher
-  verworfen (AC-UE4). Andere Sprachen SOLLEN unverändert bleiben.
-- **AC-BS4:** Ein erneuter Lauf SOLL keine doppelten Übersetzungen erzeugen (AC-UE6 gilt
-  weiter).
+- **AC-BS3:** Die Übersetzungen SOLLEN über die neue Migration `5.9.0.2` kommen (siehe
+  `AC-MG`). Sie SOLLEN vorhandene deutsche Übersetzungen überschreiben und nicht nur
+  fehlende ergänzen. Nach der Migration SOLL der deutsche Übersetzungs-Cache verworfen
+  sein, sodass die neuen Texte ohne weiteren Eingriff erscheinen. Andere Sprachen SOLLEN
+  unverändert bleiben.
+- **AC-BS4:** Ein erneuter Lauf der Migration SOLL zum gleichen Ergebnis führen und keine
+  doppelten Übersetzungen erzeugen.
+
+### Fork-Migration `5.9.0.2` (`AC-MG`)
+
+- **AC-MG1:** Es SOLL eine neue Migration `installer/Migration/V5_9_0_2/Migration.php`
+  geben (Klasse `OrangeHRM\Installer\Migration\V5_9_0_2\Migration`, `getVersion()` =
+  `'5.9.0.2'`), mit der Übersetzungsdatei
+  `installer/Migration/V5_9_0_2/translation/de.yaml`. Die Datei SOLL genau zwei Einträge
+  enthalten:
+  - `{ target: Lehrgang, unitId: level, group: general }`
+  - `{ target: Bezeichnung (bei Sonstiger Lehrgang), unitId: institute, group: pim }`
+- **AC-MG2:** Die Migration SOLL `installer/Util/Fork/TranslationUpsertHelper`
+  (`upsertTranslations(__DIR__, 'de')`) verwenden und danach den deutschen
+  Übersetzungs-Cache leeren, wie `5.9.0.1` (`clearTranslationCache`). Bei einer
+  Neuinstallation ohne Cache-Verzeichnis wird das Leeren übersprungen. Es ist zulässig,
+  `clearTranslationCache` in einen gemeinsamen Helfer unter `installer/Util/Fork/` zu
+  verschieben und in beiden Migrationen zu verwenden. Das Verhalten von `5.9.0.1` SOLL sich
+  dabei nicht ändern.
+- **AC-MG3:** `'5.9.0.2'` SOLL als **letzter** Eintrag an
+  `AppSetupUtility::MIGRATIONS_MAP` angehängt werden, nach `'5.9.0.1'` und mit kurzem
+  Kommentar, analog zu den vorhandenen Fork-Einträgen.
+- **AC-MG4:** Die Version SOLL auf `5.9.0.2` angehoben werden in `Config::PRODUCT_VERSION`
+  (`src/lib/config/Config.php`), `build/build.xml` (`version`) und
+  `src/plugins/orangehrmCorePlugin/test/fixtures/testcases/AboutOrganizationTestCase.yaml`.
+- **AC-MG5:** `src/plugins/orangehrmCorePlugin/test/Migration/MigrationMapTest.php` SOLL
+  angepasst werden: Der letzte Map-Key ist `5.9.0.2`, und die Reihenfolge ist
+  `5.9` < `5.9.0.1` < `5.9.0.2`. Die bisherige Prüfung
+  `testLastMigrationIsGrundkonfiguration` SOLL sinngemäß umgestellt werden.
+- **AC-MG6:** Es SOLL einen PHPUnit-Test für `5.9.0.2` geben, analog zu
+  `test/Migration/V5_9_0_1/MigrationTranslationTest.php`. Er prüft: Beide Übersetzungen
+  sind nach dem Lauf gesetzt. Eine vorher vorhandene deutsche Übersetzung wird
+  überschrieben. Ein zweiter Lauf erzeugt keine Duplikate. Andere Sprachen bleiben
+  unverändert.
+- **AC-MG7:** Eine Neuinstallation (`cli_install.php`) SOLL `5.9.0.1` und `5.9.0.2`
+  durchlaufen. Ein bestehendes System auf `5.9.0.1` SOLL mit
+  `php installer/console upgrade:run` genau `5.9.0.2` ausführen.
 
 ### Qualität (`AC-Q`)
 
 - **AC-Q1:** `make lint-js` und `make test-js` SOLLEN fehlerfrei durchlaufen.
-- **AC-Q2:** `make test-php` SOLL fehlerfrei durchlaufen, insbesondere
-  `src/plugins/orangehrmCorePlugin/test/Migration/V5_9_0_1/MigrationTranslationTest.php`.
-  FALLS dieser Test die Einträge oder ihre Anzahl explizit prüft, DANN SOLL er um die
-  beiden neuen Einträge ergänzt werden.
+- **AC-Q2:** `make test-php` und `make lint-php` SOLLEN fehlerfrei durchlaufen; nach
+  `make fix-php` darf kein Diff entstehen. Die OpenAPI-Prüfung
+  (`php devTools/core/console.php generate-open-api-doc --throw` in `make shell-php`)
+  SOLL ebenfalls fehlerfrei durchlaufen. Tests, die `5.9.0.1` nur als beliebigen
+  Beispielwert verwenden (z. B. `MenuCacheVersionSubscriberTest`), müssen nicht angepasst
+  werden, solange sie grün bleiben.
 
 ## Nicht-Ziele
 
-- Änderungen an Datenbank, Entities, REST-API, Backend-Validierung oder OpenAPI-Doku. Die
-  Felder bleiben über die API les- und schreibbar.
+- Änderungen an Datenbankschema, Entities, REST-API, Backend-Validierung oder
+  OpenAPI-Doku. Die Felder bleiben über die API les- und schreibbar. Die einzige
+  Datenänderung sind die zwei Übersetzungen aus AC-MG1.
 - Vorhandene Werte löschen oder migrieren.
 - Ein konfigurierbarer Schalter (z. B. Erweiterung von „Optionale Felder“).
 - Ausnahmen für einzelne Rollen.
@@ -150,14 +185,23 @@ Oberflächensprache, sofern nicht anders angegeben.
 | `src/client/src/orangehrmPimPlugin/components/SaveEducation.vue`, `EditEducation.vue` | Fachrichtung und Note/GPA nicht rendern |
 | `src/client/src/orangehrmPimPlugin/components/EmployeeEducation.vue` | Spalte `score` entfernen |
 | `src/client/src/orangehrmPimPlugin/pages/employee/EmployeeQualifications.vue` | `<employee-languages>` nicht rendern |
-| `installer/Migration/V5_9_0_1/translation/de.yaml` | `level` (group `general`) → „Lehrgang“, `institute` (group `pim`) → „Bezeichnung (bei Sonstiger Lehrgang)“ |
-| `src/plugins/orangehrmCorePlugin/test/Migration/V5_9_0_1/MigrationTranslationTest.php` | nur falls nötig (AC-Q2) |
+| `installer/Migration/V5_9_0_2/Migration.php`, `translation/de.yaml` (neu) | Übersetzungen per Upsert, Cache leeren (AC-MG1, AC-MG2) |
+| `installer/Util/Fork/` (optional) | gemeinsamer Helfer zum Leeren des Übersetzungs-Caches (AC-MG2) |
+| `installer/Util/AppSetupUtility.php` | `'5.9.0.2'` am Ende von `MIGRATIONS_MAP` (AC-MG3) |
+| `src/lib/config/Config.php`, `build/build.xml`, `src/plugins/orangehrmCorePlugin/test/fixtures/testcases/AboutOrganizationTestCase.yaml` | Version `5.9.0.2` (AC-MG4) |
+| `src/plugins/orangehrmCorePlugin/test/Migration/MigrationMapTest.php` | letzter Key und Reihenfolge (AC-MG5) |
+| `src/plugins/orangehrmCorePlugin/test/Migration/V5_9_0_2/MigrationTranslationTest.php` (neu) | Test der neuen Migration (AC-MG6) |
 
 ## Verifikation
 
-1. **Automatisiert:** `make lint-js`, `make test-js`, `make test-php` (mindestens
-   `ARGS="--filter MigrationTranslation"` und die Suite `Core`). Vor dem Push
-   `make fix-php` bzw. `make fix-js`, falls PHP-Dateien angefasst wurden.
+1. **Automatisiert:** `make lint-js`, `make test-js`, `make lint-php` und `make test-php`
+   (mindestens `ARGS="--filter 'MigrationTranslation|MigrationMap|AboutOrganization'"` und
+   die Suite `Core`), dazu die OpenAPI-Prüfung. Vor dem Push `make fix-php` und
+   `make fix-js` ausführen.
+   **Upgrade-Pfad (AC-MG7):** Den Stand von `5.9.0.1` installieren, dann den neuen Stand
+   deployen und `php installer/console upgrade:run` ausführen. Danach SOLL
+   `instance.version` `5.9.0.2` sein, und die Beschriftungen aus AC-BS1/AC-BS2 SOLLEN
+   erscheinen.
 2. **Manuell in der laufenden App:** `make local-build && make local-reset && make
    local-up`, Sprache Deutsch einstellen und als Admin sowie als ESS-Benutzer prüfen:
    - Persönliche Daten: Felder aus AC-PD1 fehlen, Layout ohne Lücken (AC-PD1, AC-PD4).
