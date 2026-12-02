@@ -1,0 +1,456 @@
+translations:
+    - { target: Funktion hinzufügen, unitId: add_job_title, group: admin }
+    - { target: Funktion bearbeiten, unitId: edit_job_title, group: admin }
+    - { target: Funktionen, unitId: job_titles, group: admin }
+    - { target: Gemeinden, unitId: locations, group: admin }
+    - { target: Anzahl der Personen, unitId: number_of_employees, group: admin }
+    - { target: Gemeinde hinzufügen, unitId: add_location, group: admin }
+    - { target: SECURE SMTP, unitId: secure_smtp, group: admin }
+    - { target: SMTP, unitId: smtp, group: admin }
+    - { target: Sendmail, unitId: sendmail, group: admin }
+    - { target: SMTP-Host, unitId: smtp_host, group: admin }
+    - { target: Optional – der Mailserver erfordert TLS-Verschlüsselung., unitId: optional_the_mail_server_requires_the_use_of_tls_security, group: admin }
+    - { target: Test-E-Mail senden, unitId: send_test_email, group: admin }
+    - { target: Gemeinde bearbeiten, unitId: edit_location, group: admin }
+    - { target: Modul Admin, unitId: admin_module, group: admin }
+    - { target: Modul PIM, unitId: pim_module, group: admin }
+    - { target: Modul Urlaub, unitId: leave_module, group: admin }
+    - { target: Modul Zeit, unitId: time_module, group: admin }
+    - { target: Modul Recruiting, unitId: recruitment_module, group: admin }
+    - { target: Modul Leistung, unitId: performance_module, group: admin }
+    - { target: Modul Wartung, unitId: maintenance_module, group: admin }
+    - { target: Gemeinde/Arbeitskreis bearbeiten, unitId: edit_organization_unit, group: admin }
+    - { target: Gemeinde/Arbeitskreis hinzufügen, unitId: add_organization_unit, group: admin }
+    - { target: Dauer pro Tag, unitId: duration_per_day, group: admin }
+    - { target: Test-E-Mail gesendet, unitId: test_email_sent, group: admin }
+    - { target: Test-E-Mail nicht gesendet, unitId: test_email_not_sent, group: admin }
+    - { target: Zugewiesene Personen, unitId: assigned_employees, group: admin }
+    - { target: Der Name der Gemeinde bzw. des Arbeitskreises muss eindeutig sein, unitId: organization_unit_name_should_be_unique, group: admin }
+    - { target: Nachweise, unitId: licenses, group: admin }
+    - { target: Arbeitszeit, unitId: working_hours, group: admin }
+    - { target: Währungen, unitId: currencies, group: general }
+    - { target: Lehrgang bearbeiten, unitId: edit_education, group: general }
+    - { target: Lehrgänge, unitId: education, group: general }
+    - { target: Lehrgang hinzufügen, unitId: add_education, group: general }
+    - { target: Nachweis bearbeiten, unitId: edit_license, group: general }
+    - { target: Nachweis hinzufügen, unitId: add_license, group: general }
+    - { target: Ehrung bearbeiten, unitId: edit_skill, group: general }
+    - { target: Ehrung hinzufügen, unitId: add_skill, group: general }
+    - { target: Ehrungen, unitId: skills, group: general }
+    - { target: Name der Person, unitId: employee_name, group: general }
+    - { target: Die Bis-Zeit muss nach der Von-Zeit liegen, unitId: to_time_should_be_after_from_time, group: general }
+    - { target: Fehlgeschlagen, unitId: failed, group: general }
+    - { target: 'Darf höchstens {amount} Zeichen lang sein', unitId: should_be_less_n_characters, group: general }
+    - { target: 'Muss eine gültige Uhrzeit im Format hh:mm sein', unitId: 'should_be_a_valid_date_in_hh:mm_format', group: general }
+    - { target: 'Muss ein gültiges Datum im Format {format} sein', unitId: should_be_a_valid_date_in_x_format, group: general }
+    - { target: 'Muss kleiner als {amount} sein', unitId: should_be_less_than_n, group: general }
+    - { target: Die Endzeit muss nach der Startzeit liegen, unitId: end_time_should_be_after_start_time, group: general }
+    - { target: Dateityp nicht erlaubt, unitId: file_type_not_allowed, group: general }
+    - { target: Die Startzeit muss vor der Endzeit liegen, unitId: start_time_should_be_before_end_time, group: general }
+    - { target: Muss größer als der Mindestwert sein, unitId: should_be_higher_than_minimum_value, group: general }
+    - { target: Standardbenutzer, unitId: ess, group: general }
+    - { target: Fehler, unitId: error, group: general }
+    - { target: Durchsuchen, unitId: browse, group: general }
+    - { target: Personen-ID, unitId: employee_id, group: general }
+    - { target: Funktion, unitId: job_title, group: general }
+    - { target: Gemeinde/Arbeitskreis, unitId: sub_unit, group: general }
+    - { target: Aktuelle und ehemalige Personen, unitId: current_and_past_employees, group: general }
+    - { target: Nur ehemalige Personen, unitId: past_employees_only, group: general }
+    - { target: Nur aktuelle Personen, unitId: current_employees_only, group: general }
+    - { target: Im Amt seit, unitId: joined_date, group: general }
+    - { target: Gemeinde, unitId: location, group: general }
+    - { target: Person hinzufügen, unitId: add_employee, group: general }
+    - { target: Warnung, unitId: warning, group: general }
+    - { target: Personenberichte, unitId: employee_reports, group: general }
+    - { target: Kommentar hier eingeben, unitId: type_comment_here, group: general }
+    - { target: Kommentare hier eingeben, unitId: type_comments_here, group: general }
+    - { target: (Ehemalige Person), unitId: past_employee, group: general }
+    - { target: Vollständiger Name der Person, unitId: employee_full_name, group: general }
+    - { target: 'Erlaubt .jpg, .png, .gif bis 1 MB. Empfohlene Größe: 200px x 200px', unitId: accept_jpg_png_upto_1mb_recomended_dimentions_200px_x_200px, group: general }
+    - { target: Muss kleiner als die Obergrenze sein, unitId: should_be_less_than_upper_bound, group: general }
+    - { target: Hier eingeben, unitId: type_here, group: general }
+    - { target: Person, unitId: employee, group: general }
+    - { target: Erzeugen, unitId: generate, group: general }
+    - { target: Keine passenden Personen gefunden, unitId: no_matching_employees, group: general }
+    - { target: Keine Personen passen zu den gewählten Filtern, unitId: no_employees_match_filters, group: general }
+    - { target: Kommentar hier, unitId: comment_here, group: general }
+    - { target: Die Von-Zeit muss vor der Bis-Zeit liegen, unitId: from_time_should_be_before_to_time, group: general }
+    - { target: ' (Gelöscht)', unitId: deleted, group: general }
+    - { target: Kommentar hinzufügen, unitId: add_comment, group: general }
+    - { target: '{count,plural, =0{Keine Datensätze gefunden} one{(1) Datensatz gefunden} other{ (#) Datensätze gefunden}}', unitId: n_records_found, group: general }
+    - { target: '{count,plural, =0{Keine Datensätze ausgewählt} one{(1) Datensatz ausgewählt} other{(#) Datensätze ausgewählt}}', unitId: n_records_selected, group: general }
+    - { target: Support, unitId: support, group: general }
+    - { target: Passwort ändern?, unitId: change_password_question, group: general }
+    - { target: Beschreibung hier eingeben, unitId: type_description_here, group: general }
+    - { target: Notiz hinzufügen, unitId: add_note, group: general }
+    - { target: Hier eingeben ..., unitId: type_here_message, group: general }
+    - { target: 'Nein, abbrechen', unitId: no_cancel, group: general }
+    - { target: Sprachpakete, unitId: language_packages, group: general }
+    - { target: OAuth-Client registrieren, unitId: register_oauth_client, group: general }
+    - { target: Anmeldung über soziale Medien, unitId: social_media_authentication, group: general }
+    - { target: Personenliste, unitId: employee_list, group: general }
+    - { target: Leistung, unitId: performance, group: general }
+    - { target: Verzeichnis, unitId: directory, group: general }
+    - { target: Wartung, unitId: maintenance, group: general }
+    - { target: Stundenzettel der Personen, unitId: employee_timesheets, group: general }
+    - { target: Personendatensätze, unitId: employee_records, group: general }
+    - { target: KPIs, unitId: kpis, group: general }
+    - { target: Tracker, unitId: trackers, group: general }
+    - { target: Tracker der Personen, unitId: employee_trackers, group: general }
+    - { target: Bewerberdatensätze, unitId: candidate_records, group: general }
+    - { target: Datensätze abrufen, unitId: access_records, group: general }
+    - { target: Datensätze endgültig löschen, unitId: purge_records, group: general }
+    - { target: Ansprüche der Personen, unitId: employee_entitlements, group: general }
+    - { target: Name der Organisation, unitId: company_name, group: general }
+    - { target: Version, unitId: version, group: general }
+    - { target: Aktive Personen, unitId: active_employees, group: general }
+    - { target: Ausgeschiedene Personen, unitId: employees_terminated, group: general }
+    - { target: Sind Sie sicher?, unitId: are_you_sure, group: general }
+    - { target: Der ausgewählte Datensatz wird endgültig gelöscht. Möchten Sie wirklich fortfahren?, unitId: delete_confirmation_message, group: general }
+    - { target: 'Ja, löschen', unitId: yes_delete, group: general }
+    - { target: Modul nicht verfügbar, unitId: module_forbidden, group: general }
+    - { target: Der Zugriff auf die aufgerufene Seite ist eingeschränkt, unitId: module_access_restriction, group: general }
+    - { target: Demnächst verfügbar, unitId: launching_soon, group: general }
+    - { target: Hier klicken, unitId: click_here, group: general }
+    - { target: Ungültige Anfrage, unitId: bad_request, group: general }
+    - { target: Info, unitId: info, group: general }
+    - { target: Zeitraum, unitId: date_range, group: general }
+    - { target: jjjj-mm-tt, unitId: date_format, group: general }
+    - { target: Kann nicht gelöscht werden, unitId: cannot_be_deleted, group: general }
+    - { target: Suche läuft ..., unitId: searching, group: general }
+    - { target: Keine Datei ausgewählt, unitId: no_file_chosen, group: general }
+    - { target: Keine Datei ausgewählt, unitId: no_file_selected, group: general }
+    - { target: Tippen für Vorschläge ..., unitId: type_for_hints, group: general }
+    - { target: '-- Auswählen --', unitId: select, group: general }
+    - { target: Unerwarteter Fehler!, unitId: unexpected_error, group: general }
+    - { target: Ausgewählte löschen, unitId: delete_selected, group: general }
+    - { target: Erscheinungsbild, unitId: corporate_branding, group: general }
+    - { target: Mehr, unitId: more, group: general }
+    - { target: Muss größer als die Untergrenze sein, unitId: should_be_greater_than_lower_bound, group: general }
+    - { target: Kleiner als, unitId: less_than, group: general }
+    - { target: Größer als, unitId: greater_than, group: general }
+    - { target: Bereich, unitId: range, group: general }
+    - { target: 'Verbleibende Anzahl benutzerdefinierter Felder:', unitId: remaining_no_of_custom_fields, group: pim }
+    - { target: Alle benutzerdefinierten Felder sind belegt, unitId: all_custom_fields_in_use, group: pim }
+    - { target: Benutzerdefinierte(s) Feld(er) in Verwendung, unitId: custom_fields_in_use, group: pim }
+    - { target: 'Wenn ein Geschlecht angegeben ist, muss der Wert „Male“ oder „Female“ sein', unitId: gender_specified_value_should_be_either_m_or_f, group: pim }
+    - { target: Beispiel-CSV-Datei, unitId: sample_csv_file, group: pim }
+    - { target: Personeninformationen, unitId: employee_information, group: pim }
+    - { target: Straße 1, unitId: street1, group: pim }
+    - { target: Straße 2, unitId: street2, group: pim }
+    - { target: Telefon, unitId: telephone, group: pim }
+    - { target: Privat, unitId: home, group: pim }
+    - { target: Dienstlich, unitId: work, group: pim }
+    - { target: Angaben zur Funktion, unitId: job_details, group: pim }
+    - { target: Angaben zum Vertrag einschließen, unitId: include_employment_contract_details, group: pim }
+    - { target: Personen-ID existiert bereits, unitId: employee_id_exists, group: pim }
+    - { target: Profilbild ändern, unitId: change_profile_picture, group: pim }
+    - { target: Berichtet an, unitId: report_to, group: pim }
+    - { target: Bericht bearbeiten, unitId: edit_report, group: pim }
+    - { target: Berichtsart(en) in Verwendung, unitId: reporting_methods_in_use, group: pim }
+    - { target: Feldgruppe auswählen, unitId: select_display_field_group, group: pim }
+    - { target: Anzeigefeld auswählen, unitId: select_display_field, group: pim }
+    - { target: Mindestens ein Anzeigefeld muss hinzugefügt werden, unitId: at_least_one_display_field_should_be_added, group: pim }
+    - { target: Bericht hinzufügen, unitId: add_report, group: pim }
+    - { target: Austrittsgrund/-gründe in Verwendung, unitId: termination_reasons_in_use, group: pim }
+    - { target: Passwort aktualisieren, unitId: update_password, group: pim }
+    - { target: Das aktuelle Passwort ist falsch, unitId: current_password_is_incorrect, group: pim }
+    - { target: Nachweisart, unitId: license_type, group: pim }
+    - { target: Nachweisnummer, unitId: license_number, group: pim }
+    - { target: Das Verlängerungsdatum muss nach dem Beginndatum liegen, unitId: renewal_date_should_be_after_the_commencing_date, group: pim }
+    - { target: Angaben zur Direktüberweisung einschließen, unitId: include_direct_deposit_details, group: pim }
+    - { target: Ehrung, unitId: skill, group: pim }
+    - { target: Nachweis, unitId: license, group: pim }
+    - { target: Zugewiesene Untergebene, unitId: assigned_subordinates, group: pim }
+    - { target: Überörtliche Tätigkeiten, unitId: work_experience, group: pim }
+    - { target: Überörtliche Tätigkeit hinzufügen, unitId: add_work_experience, group: pim }
+    - { target: Notfallkontakt speichern, unitId: save_emergency_contact, group: pim }
+    - { target: Spitzname, unitId: nickname, group: pim }
+    - { target: Nachname der Person, unitId: employee_last_name, group: pim }
+    - { target: Vorname der Person, unitId: employee_first_name, group: pim }
+    - { target: Zweiter Vorname der Person, unitId: employee_middle_name, group: pim }
+    - { target: Anmerkung zum Austritt, unitId: termination_note, group: pim }
+    - { target: Untergebene, unitId: subordinates, group: pim }
+    - { target: Austritt / Reaktivierung der Person, unitId: employee_termination_activation, group: pim }
+    - { target: Ausgetreten am, unitId: terminated_on, group: pim }
+    - { target: Dienstliche und weitere E-Mail-Adresse dürfen nicht gleich sein, unitId: work_email_and_other_email_cannot_be_the_same, group: pim }
+    - { target: Im Amt vor, unitId: joined_before, group: pim }
+    - { target: Im Amt nach, unitId: joined_after, group: pim }
+    - { target: Im Amt zwischen, unitId: joined_in_between, group: pim }
+    - { target: Anmeldedaten erforderlich, unitId: credential_required, group: auth }
+    - { target: Administratorzugriff, unitId: admin_access, group: auth }
+    - { target: Sie möchten eine kritische Administratorfunktion in OrangeHRM aufrufen und müssen dazu unten Ihre Anmeldedaten bestätigen, unitId: admin_access_note, group: auth }
+    - { target: Passwort zurücksetzen, unitId: reset_password, group: auth }
+    - { target: 'Bitte geben Sie Ihren Benutzernamen ein, damit wir Ihr Konto finden und Ihr Passwort zurücksetzen können', unitId: username_identify_reset_note, group: auth }
+    - { target: Neues Passwort festlegen, unitId: set_new_password, group: auth }
+    - { target: Das Benutzerkonto wurde nicht gefunden oder der Link zum Zurücksetzen des Passworts ist abgelaufen, unitId: reset_password_token_expired_note, group: auth }
+    - { target: um einen neuen Link zum Zurücksetzen des Passworts anzufordern, unitId: request_new_password_token, group: auth }
+    - { target: Link zum Zurücksetzen des Passworts erfolgreich gesendet, unitId: reset_password_link_sent_successfully, group: auth }
+    - { target: 'Das OrangeHRM-System ist nicht für den E-Mail-Versand eingerichtet. Bitte wenden Sie sich an Ihre OrangeHRM-Administration, um Ihr Passwort zurückzusetzen', unitId: configured_receive_email_notification_note, group: auth }
+    - { target: um zur Anmeldeseite zurückzukehren, unitId: back_to_login, group: auth }
+    - { target: Ein Link zum Zurücksetzen des Passworts wurde Ihnen per E-Mail gesendet., unitId: reset_password_link_via_email, group: auth }
+    - { target: Über diesen Link können Sie ein neues Passwort festlegen., unitId: follow_link_to_select_password, group: auth }
+    - { target: 'Falls die E-Mail nicht ankommt, wenden Sie sich bitte an Ihre OrangeHRM-Administration.', unitId: email_not_receive_note, group: auth }
+    - { target: Ungültige Anmeldedaten, unitId: invalid_credentials, group: auth }
+    - { target: CSRF-Token-Prüfung fehlgeschlagen, unitId: csrf_token_validation_failed, group: auth }
+    - { target: Konto deaktiviert, unitId: account_disabled, group: auth }
+    - { target: Die Person ist ausgeschieden, unitId: employee_is_terminated, group: auth }
+    - { target: Keine Person zugeordnet, unitId: employee_is_assigned, group: auth }
+    - { target: Primärfarbe, unitId: primary_color, group: admin }
+    - { target: Sekundärfarbe, unitId: secondary_color, group: admin }
+    - { target: Primäre Schriftfarbe, unitId: primary_font_color, group: admin }
+    - { target: Sekundäre Schriftfarbe, unitId: secondary_font_color, group: admin }
+    - { target: Primäre Verlaufsfarbe 1, unitId: primary_gradient_color_one, group: admin }
+    - { target: Primäre Verlaufsfarbe 2, unitId: primary_gradient_color_two, group: admin }
+    - { target: Logo, unitId: client_logo, group: admin }
+    - { target: Banner, unitId: client_banner, group: admin }
+    - { target: Banner der Anmeldeseite, unitId: login_banner, group: admin }
+    - { target: Bilder für soziale Medien, unitId: social_media_images, group: admin }
+    - { target: Exportieren, unitId: export, group: admin }
+    - { target: Übersetzen, unitId: translate, group: admin }
+    - { target: Sprachpaket hinzufügen, unitId: add_language_package, group: admin }
+    - { target: Modul Verzeichnis, unitId: directory_module, group: admin }
+    - { target: Jan., unitId: jan, group: general }
+    - { target: Feb., unitId: feb, group: general }
+    - { target: März, unitId: mar, group: general }
+    - { target: Apr., unitId: apr, group: general }
+    - { target: Juni, unitId: jun, group: general }
+    - { target: Juli, unitId: jul, group: general }
+    - { target: Aug., unitId: aug, group: general }
+    - { target: Sep., unitId: sep, group: general }
+    - { target: Okt., unitId: oct, group: general }
+    - { target: Nov., unitId: nov, group: general }
+    - { target: Dez., unitId: dec, group: general }
+    - { target: Muss kleiner als der Höchstwert sein, unitId: should_be_lower_than_maximum_value, group: general }
+    - { target: 'Muss eine Zahl zwischen {min} und {max} sein', unitId: should_be_a_number_between_min_and_max, group: general }
+    - { target: Dateigröße, unitId: file_size, group: general }
+    - { target: Dateityp, unitId: file_type, group: general }
+    - { target: Auf Standard zurücksetzen, unitId: reset_to_default, group: general }
+    - { target: Vorschau, unitId: preview, group: general }
+    - { target: 'Erlaubt .jpg, .png, .gif, .svg bis {fileSize}. Empfohlene Größe: {width}px x {height}px', unitId: accept_jpg_png_gif_upto_recommended_dimensions, group: general }
+    - { target: Falsche Abmessungen, unitId: incorrect_dimensions, group: general }
+    - { target: Oder anmelden mit, unitId: or_login_with, group: general }
+    - { target: Erfolgreich aktiviert, unitId: successfully_activated, group: general }
+    - { target: Veröffentlichen, unitId: publish, group: general }
+    - { target: 'Die Zahl muss kleiner oder gleich {maxValue} sein', unitId: less_than_or_equal_to_n, group: general }
+    - { target: 'Die Zahl muss größer oder gleich {minValue} sein', unitId: greater_than_or_equal_to_n, group: general }
+    - { target: Endgültig gelöschte Person, unitId: purged_employee, group: general }
+    - { target: Mehr anzeigen, unitId: show_more, group: general }
+    - { target: Weniger anzeigen, unitId: show_less, group: general }
+    - { target: '{fileName} hochladen', unitId: upload_n_file, group: general }
+    - { target: Muss ein Zahlenwert sein, unitId: should_be_a_numeric_value, group: general }
+    - { target: Bestätigung erforderlich, unitId: confirmation_required, group: general }
+    - { target: Sprachpaket, unitId: language_package, group: admin }
+    - { target: Ausgangssprache, unitId: source_language, group: admin }
+    - { target: Modul, unitId: module, group: admin }
+    - { target: Ausgangstext, unitId: source_text, group: admin }
+    - { target: Übersetzter Text, unitId: translated_text, group: admin }
+    - { target: Hinweis zum Ausgangstext, unitId: source_note, group: admin }
+    - { target: Anzeigen, unitId: show, group: admin }
+    - { target: Alle, unitId: all, group: admin }
+    - { target: Übersetzt, unitId: translated, group: admin }
+    - { target: Nicht übersetzt, unitId: not_translated, group: admin }
+    - { target: Sprachpaket übersetzen, unitId: translate_language_package, group: admin }
+    - { target: Reihenfolge, unitId: order, group: admin }
+    - { target: Servereinstellungen, unitId: server_settings, group: admin }
+    - { target: Bind-Einstellungen, unitId: bind_settings, group: admin }
+    - { target: Einstellungen für die Benutzersuche, unitId: user_lookup_settings, group: admin }
+    - { target: Feldzuordnung, unitId: data_mapping, group: admin }
+    - { target: Weitere Einstellungen, unitId: additional_settings, group: admin }
+    - { target: Host, unitId: host, group: admin }
+    - { target: 'IP-Adresse oder Hostname des LDAP-Servers ohne Protokoll (ohne ldap:// oder ldaps://)', unitId: ldap_host_input_hint, group: admin }
+    - { target: Port, unitId: port, group: admin }
+    - { target: Bei SSL standardmäßig Port 636 verwenden, unitId: port_input_hint, group: admin }
+    - { target: Verschlüsselung, unitId: encryption, group: admin }
+    - { target: LDAP-Implementierung, unitId: ldap_implementation, group: admin }
+    - { target: Distinguished Name, unitId: distinguished_name, group: admin }
+    - { target: Basis-Distinguished-Name, unitId: base_distinguished_name, group: admin }
+    - { target: Suchbereich, unitId: search_scope, group: admin }
+    - { target: „Teilbaum“ durchsucht das Basisverzeichnis und alle Unterverzeichnisse. „Eine Ebene“ durchsucht nur das Basisverzeichnis, unitId: search_scope_input_hint, group: admin }
+    - { target: Attribut für den Benutzernamen, unitId: user_name_attribute, group: admin }
+    - { target: Verbindung testen, unitId: test_connection, group: admin }
+    - { target: Anonym binden, unitId: bind_anonymously, group: admin }
+    - { target: Synchronisationsintervall (in Stunden), unitId: sync_interval, group: admin }
+    - { target: 'Attribut, aus dem der Benutzername geladen wird. Bsp.: cn, SMA account name', unitId: user_name_input_hint, group: admin }
+    - { target: SSL, unitId: ssl, group: admin }
+    - { target: Teilbaum, unitId: subtree, group: admin }
+    - { target: Eine Ebene, unitId: one_level, group: admin }
+    - { target: Open LDAP v3, unitId: open_ldap_v3, group: admin }
+    - { target: MS Active Directory, unitId: ms_active_directory, group: admin }
+    - { target: Verbindungsstatus, unitId: connection_status, group: admin }
+    - { target: Synchronisation, unitId: sync_connection, group: admin }
+    - { target: Jetzt synchronisieren, unitId: sync_now, group: admin }
+    - { target: 'Zuletzt synchronisiert am {datetime}', unitId: last_synced_on_datetime, group: admin }
+    - { target: 'Letzte Synchronisation fehlgeschlagen am {datetime}', unitId: last_sync_failed_on_datetime, group: admin }
+    - { target: Synchronisation erfolgreich, unitId: synchronization_successful, group: admin }
+    - { target: Synchronisation fehlgeschlagen, unitId: synchronization_failed, group: admin }
+    - { target: Filter für die Benutzersuche, unitId: user_search_filter, group: admin }
+    - { target: Attribut für die eindeutige Benutzer-ID, unitId: user_unique_id_attribute, group: admin }
+    - { target: LDAP-Benutzer mit vorhandenen Systembenutzern zusammenführen, unitId: merge_ldap_users_with_existing_system_users, group: admin }
+    - { target: Bitte prüfen Sie die Einstellungen Ihrer LDAP-Konfiguration, unitId: please_check_the_settings_for_your_ldap_configuration, group: admin }
+    - { target: 'Attribut, nach dem Benutzerobjekte gesucht werden. Bsp.: objectClass=person', unitId: user_search_filter_input_hint, group: admin }
+    - { target: 'Attribut, das Benutzerobjekte eindeutig und unveränderlich kennzeichnet. Damit werden Änderungen des Benutzernamens verfolgt. Bsp.: entryUUID, objectGUID', unitId: user_unique_attribute_input_hint, group: admin }
+    - { target: Feld in OrangeHRM, unitId: field_in_orangehrm, group: admin }
+    - { target: Feld im LDAP-Verzeichnis, unitId: field_in_ldap_directory, group: admin }
+    - { target: Dieses Feld für die Zuordnung von Person und Benutzer verwenden, unitId: use_this_field_as_the_employee_user_mapping_field, group: admin }
+    - { target: '{count} Benutzer gefunden', unitId: n_users_found, group: admin }
+    - { target: '{count} Benutzer werden importiert', unitId: n_users_will_be_imported, group: admin }
+    - { target: Suchen, unitId: lookup, group: admin }
+    - { target: Benutzersuche, unitId: user_lookup, group: admin }
+    - { target: Authentifizierung, unitId: authentication, group: admin }
+    - { target: Suchergebnisse, unitId: search_results, group: admin }
+    - { target: Urlaubsanträge, unitId: leave_applications, group: admin }
+    - { target: Urlaubszuweisungen, unitId: leave_assignments, group: admin }
+    - { target: Urlaubsgenehmigungen, unitId: leave_approvals, group: admin }
+    - { target: Urlaubsstornierungen, unitId: leave_cancellation, group: admin }
+    - { target: Urlaubsablehnungen, unitId: leave_rejections, group: admin }
+    - { target: LDAP-Einstellungen nicht konfiguriert, unitId: ldap_settings_not_configured, group: admin }
+    - { target: LDAP-Synchronisation nicht aktiviert, unitId: ldap_sync_not_enabled, group: admin }
+    - { target: 'Stellen Sie vor dem Aktivieren des LDAP-Dienstes sicher, dass alle LDAP-Einstellungen korrekt funktionieren, da eine fehlerhafte Konfiguration zu beschädigten Daten führen kann. Zur Sicherheit empfehlen wir, vorher eine Sicherung der Datenbank anzulegen.', unitId: ldap_configuration_warning_message, group: admin }
+    - { target: Aufsteigend, unitId: ascending, group: general }
+    - { target: Absteigend, unitId: descending, group: general }
+    - { target: LDAP-Konfiguration, unitId: ldap_configuration, group: general }
+    - { target: Aktivieren, unitId: enable, group: general }
+    - { target: 'Geben Sie eine gültige Portnummer zwischen {minValue} und {maxValue} ein', unitId: enter_valid_port_between_a_to_b, group: general }
+    - { target: Benutzerstatus, unitId: user_status, group: general }
+    - { target: 'Muss mindestens {amount} Zeichen lang sein', unitId: should_be_least_n_characters, group: general }
+    - { target: Landeseinkommensteuer, unitId: state_income_tax, group: pim }
+    - { target: Zweiwöchentlich, unitId: bi_weekly, group: pim }
+    - { target: Stündlich, unitId: hourly, group: pim }
+    - { target: Monatlich, unitId: monthly, group: pim }
+    - { target: Monatlich zur ersten Zahlung im Monat, unitId: monthly_on_first_pay, group: pim }
+    - { target: Halbmonatlich, unitId: semi_monthly, group: pim }
+    - { target: Wöchentlich, unitId: weekly, group: pim }
+    - { target: Sparkonto, unitId: savings, group: pim }
+    - { target: Girokonto, unitId: checking, group: pim }
+    - { target: Vorgesetzte hinzufügen, unitId: add_supervisor, group: pim }
+    - { target: Untergebene hinzufügen, unitId: add_subordinate, group: pim }
+    - { target: Benutzername existiert bereits, unitId: username_already_exists, group: pim }
+    - { target: '{count,plural, =0{Keine Datensätze importiert} one{1 Datensatz erfolgreich importiert} other{ # Datensätze erfolgreich importiert}}', unitId: n_records_successfully_imported, group: pim }
+    - { target: '{count,plural, =0{Kein Import fehlgeschlagen} one{Import von 1 Datensatz fehlgeschlagen} other{ Import von # Datensätzen fehlgeschlagen}}', unitId: n_records_failed_to_import, group: pim }
+    - { target: Fehlerhafte Zeilen, unitId: failed_rows, group: pim }
+    - { target: Importdetails, unitId: import_details, group: pim }
+    - { target: Heute, unitId: today, group: general }
+    - { target: Diese URL ist keine gültige Video-URL oder wird vom System nicht unterstützt, unitId: invalid_video_url_message, group: general }
+    - { target: Client-ID, unitId: client_id, group: admin }
+    - { target: Client-Secret, unitId: client_secret, group: admin }
+    - { target: Weiterleitungs-URI, unitId: redirect_uri, group: admin }
+    - { target: OAuth-Clients, unitId: oauth_client_list, group: admin }
+    - { target: OAuth-Client hinzufügen, unitId: add_oauth_client, group: admin }
+    - { target: OAuth-Client bearbeiten, unitId: edit_oauth_client, group: admin }
+    - { target: Client aktivieren, unitId: enable_client, group: admin }
+    - { target: Vertraulicher Client, unitId: confidential_client, group: admin }
+    - { target: Kopieren Sie das Client-Secret jetzt. Sie können es später nicht mehr einsehen., unitId: client_secret_warning_message, group: admin }
+    - { target: '{count,plural, one{Muss mindestens 1 Zeichen lang sein} other{Muss mindestens # Zeichen lang sein}}', unitId: password_min_length, group: auth }
+    - { target: '{count,plural, one{Darf höchstens 1 Zeichen lang sein} other{Darf höchstens # Zeichen lang sein}}', unitId: password_max_length, group: auth }
+    - { target: '{count,plural, one{Ihr Passwort muss mindestens 1 Kleinbuchstaben enthalten} other{Ihr Passwort muss mindestens # Kleinbuchstaben enthalten}}', unitId: password_n_lowercase_letters, group: auth }
+    - { target: '{count,plural, one{Ihr Passwort muss mindestens 1 Großbuchstaben enthalten} other{Ihr Passwort muss mindestens # Großbuchstaben enthalten}}', unitId: password_n_uppercase_letters, group: auth }
+    - { target: '{count,plural, one{Ihr Passwort muss mindestens 1 Ziffer enthalten} other{Ihr Passwort muss mindestens # Ziffern enthalten}}', unitId: password_n_numbers, group: auth }
+    - { target: '{count,plural, one{Ihr Passwort muss mindestens 1 Sonderzeichen enthalten} other{Ihr Passwort muss mindestens # Sonderzeichen enthalten}}', unitId: password_n_special_characters, group: auth }
+    - { target: Ihr Passwort darf keine Leerzeichen enthalten, unitId: password_spaces_not_allowed, group: auth }
+    - { target: 'Ihr Passwort erfüllt die Mindestanforderungen, ist aber eventuell leicht zu erraten', unitId: password_could_be_guessable, group: auth }
+    - { target: Schwaches Passwort ändern, unitId: change_weak_password, group: auth }
+    - { target: Ihr aktuelles Passwort ist schwach. Bitte wählen Sie ein stärkeres Passwort., unitId: password_not_strong, group: auth }
+    - { target: Ungültiger Code zum Zurücksetzen des Passworts, unitId: invalid_password_reset_code, group: auth }
+    - { target: '{clientName} möchte', unitId: client_name_would_like_to, group: auth }
+    - { target: auf Ihre Daten zugreifen und sie verwalten, unitId: access_and_manage_your_data, group: auth }
+    - { target: in Ihrem Namen Aktionen ausführen, unitId: perform_actions_on_your_behalf, group: auth }
+    - { target: Möchten Sie den Zugriff erlauben?, unitId: do_you_want_to_allow_access, group: auth }
+    - { target: Ablehnen, unitId: deny, group: auth }
+    - { target: Zugriff erlauben, unitId: allow_access, group: auth }
+    - { target: Diese Anfrage ist ungültig, unitId: this_request_is_invalid, group: auth }
+    - { target: Die Mobil-App ist nicht aktiviert. Bitte wenden Sie sich an Ihre OrangeHRM-Administration., unitId: mobile_client_disabled_error, group: auth }
+    - { target: Stark, unitId: strong, group: general }
+    - { target: Hilfe, unitId: help, group: general }
+    - { target: Diese Seite befindet sich noch in Entwicklung., unitId: page_under_development, group: general }
+    - { target: um die neueste stabile Version herunterzuladen., unitId: download_latest_release, group: general }
+    - { target: Leeren, unitId: clear, group: general }
+    - { target: Schließen, unitId: close, group: general }
+    - { target: Anbieter-URL, unitId: url, group: admin }
+    - { target: Anbieter hinzufügen, unitId: add_provider, group: admin }
+    - { target: Anbieter bearbeiten, unitId: edit_provider, group: admin }
+    - { target: Anbieter, unitId: provider_list, group: admin }
+    - { target: Kein Benutzer gefunden, unitId: no_user_found, group: admin }
+    - { target: Mehrere Benutzer gefunden, unitId: multiple_user_returned, group: admin }
+    - { target: Betrag, unitId: amount, group: general }
+    - { target: Verwenden Sie die Beispielvorlage, unitId: use_the_sample_template, group: admin }
+    - { target: Bearbeiten Sie nur das Zielfeld, unitId: only_edit_the_target_field, group: admin }
+    - { target: Ändern Sie die Vorlage nicht, unitId: do_not_change_the_template, group: admin }
+    - { target: Beispiel-XLIFF, unitId: sample_xliff, group: admin }
+    - { target: Sprachpaket importieren, unitId: import_language_package, group: admin }
+    - { target: Der Text wird nicht automatisch übersetzt. Sie müssen Übersetzungen importieren oder im System übersetzen., unitId: translate_text_manually, group: admin }
+    - { target: Muss kleiner als das Höchstgehalt sein, unitId: should_be_lower_than_maximum_salary, group: admin }
+    - { target: Fehler beim Import von Sprachpaketen, unitId: errors_in_import_language_packages, group: admin }
+    - { target: Die verwendete Syntax ist ungültig, unitId: invalid_syntax, group: admin }
+    - { target: Die Platzhalter stimmen nicht überein, unitId: placeholder_mismatch, group: admin }
+    - { target: Die Platzhalter des Plural-Ausdrucks stimmen nicht überein, unitId: plural_placeholder_mismatch, group: admin }
+    - { target: Die Platzhalter des Select-Ausdrucks stimmen nicht überein, unitId: select_placeholder_mismatch, group: admin }
+    - { target: '{count,plural, =0{Keine Datensätze übersprungen} one{1 Datensatz übersprungen} other{ # Datensätze übersprungen}}', unitId: n_records_skipped, group: admin }
+    - { target: '{count,plural, =0{Keine Fehler gefunden} one{(1) Fehler gefunden} other{ (#) Fehler gefunden}}', unitId: n_errors_found, group: admin }
+    - { target: '{count,plural, one{Fehler beheben} other{ Fehler beheben}}', unitId: fix_errors, group: admin }
+    - { target: Die XLIFF-Datei ist ungültig, unitId: xliff_file_not_valid, group: admin }
+    - { target: Die XLIFF-Datei ist leer, unitId: xliff_file_empty, group: admin }
+    - { target: In der XLIFF-Datei fehlt das Attribut für die Zielsprache, unitId: xliff_file_missing_target_language, group: admin }
+    - { target: Die Zielsprache passt nicht zur ausgewählten Sprache, unitId: target_language_does_not_match, group: admin }
+    - { target: 'Bitte speichern Sie Ihre Änderungen, bevor Sie zur nächsten Seite wechseln', unitId: please_save_before_pagination, group: admin }
+    - { target: Ledig, unitId: single, group: pim }
+    - { target: Verheiratet, unitId: married, group: pim }
+    - { target: Direkt, unitId: direct, group: pim }
+    - { target: Indirekt, unitId: indirect, group: pim }
+    - { target: Upgrade, unitId: upgrade, group: general }
+    - { target: '{count, plural, one {Erlaubt bis 1 MB} other { Erlaubt bis # MB}}', unitId: accepts_up_to_n_mb, group: general }
+    - { target: '{count, plural, one {Erlaubt .docx, .doc, .odt, .pdf, .rtf, .txt bis 1 MB} other{ Erlaubt .docx, .doc, .odt, .pdf, .rtf, .txt bis # MB}}', unitId: accept_custom_format_file_up_to_n_mb, group: general }
+    - { target: Der Link zum Zurücksetzen des Passworts wurde nicht gesendet, unitId: reset_password_link_was_not_sent, group: auth }
+    - { target: Ihr Link zum Zurücksetzen des Passworts wurde wegen eines Fehlers nicht gesendet., unitId: your_reset_password_link_not_sent_error, group: auth }
+    - { target: 'Bitte wenden Sie sich an Ihre Administration, um Ihr Passwort zurückzusetzen.', unitId: please_contact_admin_reset_password, group: auth }
+    - { target: Sitzung abgelaufen, unitId: session_expired, group: auth }
+    - { target: Die dienstliche E-Mail-Adresse enthält ungültige Zeichen., unitId: work_email_invalid_characters, group: pim }
+    - { target: Benachrichtigungen an Arbeitsbereiche, unitId: workspace_notification_configuration, group: admin }
+    - { target: Benachrichtigung einrichten, unitId: notification_registration, group: admin }
+    - { target: Benachrichtigung bearbeiten, unitId: edit_notification_registration, group: admin }
+    - { target: Eingerichtete Benachrichtigungen, unitId: notification_registrations, group: admin }
+    - { target: 'Richten Sie einen Kanal (Slack, Google Chat oder Teams) ein, der automatische Benachrichtigungen erhält. Jede Benachrichtigung hat eine eigene Zeitzone und Sendezeit.', unitId: workspace_notification_form_hint, group: admin }
+    - { target: Plattform, unitId: platform, group: admin }
+    - { target: Slack, unitId: platform_slack, group: admin }
+    - { target: Google Chat, unitId: platform_google_chat, group: admin }
+    - { target: Slack-Incoming-Webhook-URL, unitId: slack_incoming_webhook_url, group: admin }
+    - { target: Google-Chat-Webhook-URL, unitId: google_chat_webhook_url, group: admin }
+    - { target: Microsoft-Teams-Workflow-URL, unitId: teams_workflow_url, group: admin }
+    - { target: Legen Sie in Ihrem Slack-Arbeitsbereich einen Incoming Webhook an und fügen Sie die URL hier ein. Muss HTTPS sein., unitId: slack_webhook_hint, group: admin }
+    - { target: Legen Sie in Ihrem Google-Chat-Arbeitsbereich einen Incoming Webhook an und fügen Sie die URL hier ein. Muss HTTPS sein., unitId: google_chat_webhook_hint, group: admin }
+    - { target: Kanalname (optional), unitId: workspace_notification_channel_name_optional, group: admin }
+    - { target: 'Nur Bezeichnung (z. B. #jf-team). Das tatsächliche Ziel bestimmt die Webhook-URL.', unitId: workspace_notification_channel_hint, group: admin }
+    - { target: Gemeinden/Arbeitskreise, unitId: sub_units, group: admin }
+    - { target: 'Nach Gemeinde/Arbeitskreis filtern: leer lassen für alle Personen oder eine oder mehrere Gemeinden/Arbeitskreise auswählen, um die Benachrichtigungen einzuschränken.', unitId: workspace_notification_subunit_hint, group: admin }
+    - { target: Wählen Sie die Zeitzone für den Versand dieser Benachrichtigung., unitId: workspace_notification_timezone_hint, group: admin }
+    - { target: Kanal, unitId: channel, group: admin }
+    - { target: Sendezeit, unitId: send_time, group: admin }
+    - { target: 'Lokale Sendezeit (HH:mm).', unitId: workspace_notification_send_time_hint, group: admin }
+    - { target: Alle Personen, unitId: all_employees, group: admin }
+    - { target: Test senden, unitId: send_test, group: admin }
+    - { target: 'Muss eine gültige Slack-Incoming-Webhook-URL sein (https://hooks.slack.com/services/…)', unitId: slack_webhook_url_invalid, group: admin }
+    - { target: 'Muss eine gültige Google-Chat-Webhook-URL sein (https://chat.googleapis.com/v1/spaces/…?key=…&token=…)', unitId: google_chat_webhook_url_invalid, group: admin }
+    - { target: + Benachrichtigung hinzufügen, unitId: add_registration, group: admin }
+    - { target: Aktualisieren, unitId: update, group: admin }
+    - { target: Geburtstag, unitId: workspace_notification_event_birthday, group: admin }
+    - { target: Noch keine Benachrichtigungen eingerichtet. Füllen Sie das Formular oben aus und klicken Sie auf „+ Benachrichtigung hinzufügen“., unitId: workspace_notification_no_registrations_hint, group: admin }
+    - { target: 'Stellen Sie sicher, dass der Server-Cron regelmäßig php bin/console orangehrm:run-schedule ausführt (z. B. alle 5–15 Minuten), damit geplante Benachrichtigungen versendet werden.', unitId: workspace_notification_cron_reminder, group: admin }
+    - { target: 'Die Chat-Plattform wurde geändert. Fügen Sie vor dem Speichern eine neue {platform}-Webhook-URL für diesen Kanal ein.', unitId: workspace_notification_platform_changed_hint, group: admin }
+    - { target: Mögliche doppelte Benachrichtigung, unitId: workspace_notification_duplicate_dialog_title, group: admin }
+    - { target: 'Eine andere Benachrichtigung hat bereits dieselbe Ereignisart, denselben Kanal und dieselbe Gemeinde bzw. denselben Arbeitskreis. Wenn Sie speichern, wird dieselbe Nachricht mehrmals am Tag gesendet. Trotzdem speichern?', unitId: workspace_notification_duplicate_dialog_subtitle, group: admin }
+    - { target: Zurück und bearbeiten, unitId: workspace_notification_go_back_and_fix, group: admin }
+    - { target: 'Ein hier geplantes Ereignis löst die eingerichteten Benachrichtigungen automatisch aus. Stellen Sie sicher, dass der Server-Cron regelmäßig php bin/console orangehrm:run-schedule ausführt (z. B. alle 5–15 Minuten), damit geplante Benachrichtigungen versendet werden.', unitId: workspace_notification_schedule_info, group: admin }
+    - { target: Testnachricht senden?, unitId: workspace_notification_send_test_dialog_title, group: admin }
+    - { target: 'Dadurch wird eine Beispielbenachrichtigung an den Kanal dieser Benachrichtigung gesendet. Das funktioniert unabhängig davon, ob sie aktiv ist.', unitId: workspace_notification_send_test_dialog_subtitle, group: admin }
+    - { target: 'Hinweis: Eine ähnliche Benachrichtigung ist bereits eingerichtet. Dieselbe Nachricht wird eventuell mehrmals am Tag gesendet.', unitId: workspace_notification_duplicate_warning, group: admin }
+    - { target: Speichern fehlgeschlagen. Prüfen Sie die Webhook-URL und versuchen Sie es erneut., unitId: workspace_notification_save_failed, group: admin }
+    - { target: Testnachricht an den eingerichteten Kanal gesendet., unitId: workspace_notification_test_sent, group: admin }
+    - { target: Testnachricht konnte nicht gesendet werden. Prüfen Sie die Webhook-URL., unitId: workspace_notification_test_failed, group: admin }
+    - { target: Status konnte nicht aktualisiert werden. Laden Sie die Seite neu und versuchen Sie es erneut., unitId: workspace_notification_status_update_failed, group: admin }
+    - { target: Der globale Schalter konnte nicht aktualisiert werden., unitId: workspace_notification_global_toggle_failed, group: admin }
+    - { target: Legen Sie in Power Automate einen Workflow „In einem Kanal posten“ mit HTTP-Trigger an und fügen Sie die Workflow-URL hier ein. Muss HTTPS sein., unitId: teams_webhook_hint, group: admin }
+    - { target: Muss eine gültige Microsoft-Teams-Power-Automate-Workflow-URL sein, unitId: teams_webhook_url_invalid, group: admin }
+    - { target: Die Google-Chat-Webhook-URL muss die Abfrageparameter key und token enthalten., unitId: google_chat_webhook_key_token_required, group: admin }
+    - { target: Die Microsoft-Teams-Workflow-URL muss den Abfrageparameter sig enthalten., unitId: teams_webhook_sig_required, group: admin }
+    - { target: Ungültige URL., unitId: workspace_notification_invalid_url, group: admin }
+    - { target: '(gespeichert – leer lassen, um beizubehalten)', unitId: workspace_notification_webhook_saved_hint, group: admin }

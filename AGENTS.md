@@ -63,7 +63,7 @@ CI runs `php devTools/core/console.php generate-open-api-doc --throw` (no Make t
 
 ## Doctrine / entity changes
 
-Composer's `post-autoload-dump` regenerates proxies and clears cache (`bin/console orm:generate-proxies`, `bin/console cache:clear`). If you bypass composer (e.g. only edit entities), run those two manually inside `make shell-php`, otherwise stale proxies will mask the change.
+Composer's `post-autoload-dump` regenerates proxies and clears cache (`bin/console orm:generate-proxies`, `bin/console cache:clear`). If you bypass composer (e.g. only edit entities), run those two manually inside `make shell-php`, otherwise stale proxies will mask the change. `make test-php` regenerates the proxies itself before running PHPUnit, because the bind-mounted `src/config/proxy` shadows the ones generated in the image.
 
 ## Installation state
 

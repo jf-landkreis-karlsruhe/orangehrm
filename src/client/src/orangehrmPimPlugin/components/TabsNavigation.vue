@@ -54,7 +54,7 @@ export default {
     display: flex;
   }
   &-item {
-    height: 35px;
+    height: auto;
     line-height: 35px;
     padding: 0rem 1rem;
     border-radius: 0.85rem;

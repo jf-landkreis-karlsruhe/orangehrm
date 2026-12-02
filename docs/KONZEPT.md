@@ -117,8 +117,8 @@ bis wir sie per Code ausblenden. Das hat niedrige Priorität.
 ## 5. Nicht benötigte Teile ausblenden
 
 - **Module abschalten** (Admin → Konfiguration → Module): Urlaub, Zeit, Recruiting,
-  Leistung, Spesen, Buzz und Mobil. Eingeschaltet bleiben Verzeichnis und Wartung
-  (Wartung brauchen wir zum Löschen).
+  Leistung, Spesen und Buzz. Eingeschaltet bleiben Verzeichnis, Wartung (brauchen wir zum
+  Löschen) und Mobil (sonst sperrt OrangeHRM auch die Anmeldung über die Mobil-App).
 - **Reiter im Personenprofil ausblenden:** Ein Reiter erscheint nur, wenn eine Rolle
   Leserecht auf seine Datengruppen hat (`PIMLeftMenuService::generateMenuItems`). Per
   Migration entziehen wir allen Rollen das Leserecht auf Notfallkontakte, Angehörige,

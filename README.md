@@ -184,6 +184,7 @@ Talking to the sandbox from a normal host terminal (run in the repo root; a stop
 sbx env exec -- claude -p "Run php -v and summarize"   # one-shot prompt, prints the answer and exits
 sbx env exec -- php -v                                 # run any single command inside the sandbox
 sbx exec -it orangehrm bash                            # interactive shell inside the sandbox
+sbx env exec -it -- orangehrm-agent -p "Run php -v and summarize in php.txt" # use it with heinzel
 ```
 
 `claude -p` needs a login first (run `make sandbox` once and `/login`, or use the setup token). `exec` bypasses the sandbox entrypoint, so MariaDB is only started by `make sandbox`; in a shell, start it with `sudo mysqld_safe --skip-syslog &` before `make test-php`.

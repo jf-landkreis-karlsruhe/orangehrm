@@ -1,0 +1,272 @@
+# Upstream 5.9 starting state for the tables touched by migration 5.9.0.1 (Grundkonfiguration).
+UserRole:
+    - { id: 1, name: Admin, displayName: Admin, isAssignable: true, isPredefined: true }
+    - { id: 2, name: ESS, displayName: ESS, isAssignable: true, isPredefined: true }
+    - { id: 3, name: Supervisor, displayName: Supervisor, isAssignable: false, isPredefined: true }
+Module:
+    - { id: 1, name: core, displayName: Core, status: true }
+    - { id: 2, name: admin, displayName: Admin, status: true }
+    - { id: 3, name: pim, displayName: PIM, status: true }
+    - { id: 4, name: leave, displayName: Leave, status: true }
+    - { id: 5, name: time, displayName: Time, status: true }
+    - { id: 6, name: attendance, displayName: Attendance, status: true }
+    - { id: 7, name: recruitment, displayName: Recruitment, status: true }
+    - { id: 8, name: recruitmentApply, displayName: 'Recruitment Apply', status: true }
+    - { id: 9, name: dashboard, displayName: Dashboard, status: true }
+    - { id: 10, name: performance, displayName: Performance, status: true }
+    - { id: 11, name: directory, displayName: Directory, status: true }
+    - { id: 12, name: maintenance, displayName: Maintenance, status: true }
+    - { id: 13, name: buzz, displayName: Buzz, status: true }
+    - { id: 14, name: mobile, displayName: Mobile, status: true }
+    - { id: 15, name: claim, displayName: Claim, status: true }
+DataGroup:
+    - { id: 1, name: personal_information, description: personal_information, canRead: true, canCreate: true, canUpdate: true, canDelete: true }
+    - { id: 2, name: contact_details, description: contact_details, canRead: true, canCreate: true, canUpdate: true, canDelete: true }
+    - { id: 3, name: job_details, description: job_details, canRead: true, canCreate: true, canUpdate: true, canDelete: true }
+    - { id: 4, name: supervisor, description: supervisor, canRead: true, canCreate: true, canUpdate: true, canDelete: true }
+    - { id: 5, name: subordinates, description: subordinates, canRead: true, canCreate: true, canUpdate: true, canDelete: true }
+    - { id: 6, name: qualification_work, description: qualification_work, canRead: true, canCreate: true, canUpdate: true, canDelete: true }
+    - { id: 7, name: qualification_education, description: qualification_education, canRead: true, canCreate: true, canUpdate: true, canDelete: true }
+    - { id: 8, name: qualification_skills, description: qualification_skills, canRead: true, canCreate: true, canUpdate: true, canDelete: true }
+    - { id: 9, name: qualification_license, description: qualification_license, canRead: true, canCreate: true, canUpdate: true, canDelete: true }
+    - { id: 10, name: personal_custom_fields, description: personal_custom_fields, canRead: true, canCreate: false, canUpdate: true, canDelete: false }
+    - { id: 11, name: job_custom_fields, description: job_custom_fields, canRead: true, canCreate: false, canUpdate: true, canDelete: false }
+    - { id: 12, name: emergency_contacts, description: emergency_contacts, canRead: true, canCreate: true, canUpdate: true, canDelete: true }
+    - { id: 13, name: emergency_attachment, description: emergency_attachment, canRead: true, canCreate: true, canUpdate: true, canDelete: true }
+    - { id: 14, name: emergency_custom_fields, description: emergency_custom_fields, canRead: true, canCreate: false, canUpdate: true, canDelete: false }
+    - { id: 15, name: dependents, description: dependents, canRead: true, canCreate: true, canUpdate: true, canDelete: true }
+    - { id: 16, name: dependents_attachment, description: dependents_attachment, canRead: true, canCreate: true, canUpdate: true, canDelete: true }
+    - { id: 17, name: dependents_custom_fields, description: dependents_custom_fields, canRead: true, canCreate: false, canUpdate: true, canDelete: false }
+    - { id: 18, name: immigration, description: immigration, canRead: true, canCreate: true, canUpdate: true, canDelete: true }
+    - { id: 19, name: immigration_attachment, description: immigration_attachment, canRead: true, canCreate: true, canUpdate: true, canDelete: true }
+    - { id: 20, name: immigration_custom_fields, description: immigration_custom_fields, canRead: true, canCreate: false, canUpdate: true, canDelete: false }
+    - { id: 21, name: salary_details, description: salary_details, canRead: true, canCreate: true, canUpdate: true, canDelete: true }
+    - { id: 22, name: salary_attachment, description: salary_attachment, canRead: true, canCreate: true, canUpdate: true, canDelete: true }
+    - { id: 23, name: salary_custom_fields, description: salary_custom_fields, canRead: true, canCreate: false, canUpdate: true, canDelete: false }
+    - { id: 24, name: tax_exemptions, description: tax_exemptions, canRead: true, canCreate: true, canUpdate: true, canDelete: true }
+    - { id: 25, name: tax_attachment, description: tax_attachment, canRead: true, canCreate: true, canUpdate: true, canDelete: true }
+    - { id: 26, name: tax_custom_fields, description: tax_custom_fields, canRead: true, canCreate: false, canUpdate: true, canDelete: false }
+    - { id: 27, name: membership, description: membership, canRead: true, canCreate: true, canUpdate: true, canDelete: true }
+    - { id: 28, name: membership_attachment, description: membership_attachment, canRead: true, canCreate: true, canUpdate: true, canDelete: true }
+    - { id: 29, name: membership_custom_fields, description: membership_custom_fields, canRead: true, canCreate: false, canUpdate: true, canDelete: false }
+    - { id: 30, name: apiv2_pim_employee_emergency_contact, description: apiv2_pim_employee_emergency_contact, canRead: true, canCreate: true, canUpdate: true, canDelete: true }
+    - { id: 31, name: apiv2_pim_employee_dependent, description: apiv2_pim_employee_dependent, canRead: true, canCreate: true, canUpdate: true, canDelete: true }
+    - { id: 32, name: apiv2_pim_employee_immigration, description: apiv2_pim_employee_immigration, canRead: true, canCreate: true, canUpdate: true, canDelete: true }
+    - { id: 33, name: apiv2_pim_employee_salary_component, description: apiv2_pim_employee_salary_component, canRead: true, canCreate: true, canUpdate: true, canDelete: true }
+    - { id: 34, name: apiv2_pim_tax_exemptions, description: apiv2_pim_tax_exemptions, canRead: true, canCreate: true, canUpdate: true, canDelete: true }
+    - { id: 35, name: apiv2_pim_employee_memberships, description: apiv2_pim_employee_memberships, canRead: true, canCreate: true, canUpdate: true, canDelete: true }
+    - { id: 36, name: apiv2_pim_employee_license, description: apiv2_pim_employee_license, canRead: true, canCreate: true, canUpdate: true, canDelete: true }
+    - { id: 37, name: apiv2_pim_employee_skill, description: apiv2_pim_employee_skill, canRead: true, canCreate: true, canUpdate: true, canDelete: true }
+    - { id: 38, name: apiv2_pim_employee_education, description: apiv2_pim_employee_education, canRead: true, canCreate: true, canUpdate: true, canDelete: true }
+    - { id: 39, name: apiv2_pim_employee_work_experience, description: apiv2_pim_employee_work_experience, canRead: true, canCreate: true, canUpdate: true, canDelete: true }
+    - { id: 40, name: dashboard_leave_widget, description: dashboard_leave_widget, canRead: true, canCreate: false, canUpdate: false, canDelete: false }
+    - { id: 41, name: dashboard_time_widget, description: dashboard_time_widget, canRead: true, canCreate: false, canUpdate: false, canDelete: false }
+    - { id: 42, name: dashboard_buzz_widget, description: dashboard_buzz_widget, canRead: true, canCreate: false, canUpdate: false, canDelete: false }
+ApiPermission:
+    - { id: 1, apiName: 'OrangeHRM\Pim\Api\EmpEmergencyContactAPI', module_id: 3, data_group_id: 30 }
+    - { id: 2, apiName: 'OrangeHRM\Pim\Api\EmployeeDependentAPI', module_id: 3, data_group_id: 31 }
+    - { id: 3, apiName: 'OrangeHRM\Pim\Api\EmployeeImmigrationRecordAPI', module_id: 3, data_group_id: 32 }
+    - { id: 4, apiName: 'OrangeHRM\Pim\Api\EmployeeSalaryComponentAPI', module_id: 3, data_group_id: 33 }
+    - { id: 5, apiName: 'OrangeHRM\Pim\Api\EmpUsTaxExemptionAPI', module_id: 3, data_group_id: 34 }
+    - { id: 6, apiName: 'OrangeHRM\Pim\Api\EmployeeMembershipAPI', module_id: 3, data_group_id: 35 }
+    - { id: 7, apiName: 'OrangeHRM\Pim\Api\EmployeeLicenseAPI', module_id: 3, data_group_id: 36 }
+    - { id: 8, apiName: 'OrangeHRM\Pim\Api\EmployeeSkillAPI', module_id: 3, data_group_id: 37 }
+    - { id: 9, apiName: 'OrangeHRM\Pim\Api\EmployeeEducationAPI', module_id: 3, data_group_id: 38 }
+    - { id: 10, apiName: 'OrangeHRM\Pim\Api\EmployeeWorkExperienceAPI', module_id: 3, data_group_id: 39 }
+DataGroupPermission:
+    - { id: 1, user_role_id: 1, data_group_id: 1, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 2, user_role_id: 2, data_group_id: 1, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 3, user_role_id: 3, data_group_id: 1, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 4, user_role_id: 3, data_group_id: 1, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 5, user_role_id: 1, data_group_id: 2, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 6, user_role_id: 2, data_group_id: 2, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 7, user_role_id: 3, data_group_id: 2, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 8, user_role_id: 3, data_group_id: 2, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 9, user_role_id: 1, data_group_id: 3, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 10, user_role_id: 2, data_group_id: 3, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 11, user_role_id: 3, data_group_id: 3, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 12, user_role_id: 3, data_group_id: 3, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 13, user_role_id: 1, data_group_id: 4, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 14, user_role_id: 2, data_group_id: 4, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 15, user_role_id: 3, data_group_id: 4, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 16, user_role_id: 3, data_group_id: 4, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 17, user_role_id: 1, data_group_id: 5, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 18, user_role_id: 2, data_group_id: 5, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 19, user_role_id: 3, data_group_id: 5, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 20, user_role_id: 3, data_group_id: 5, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 21, user_role_id: 1, data_group_id: 6, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 22, user_role_id: 2, data_group_id: 6, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 23, user_role_id: 3, data_group_id: 6, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 24, user_role_id: 3, data_group_id: 6, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 25, user_role_id: 1, data_group_id: 7, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 26, user_role_id: 2, data_group_id: 7, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 27, user_role_id: 3, data_group_id: 7, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 28, user_role_id: 3, data_group_id: 7, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 29, user_role_id: 1, data_group_id: 8, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 30, user_role_id: 2, data_group_id: 8, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 31, user_role_id: 3, data_group_id: 8, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 32, user_role_id: 3, data_group_id: 8, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 33, user_role_id: 1, data_group_id: 9, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 34, user_role_id: 2, data_group_id: 9, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 35, user_role_id: 3, data_group_id: 9, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 36, user_role_id: 3, data_group_id: 9, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 37, user_role_id: 1, data_group_id: 10, canRead: true, canCreate: false, canUpdate: true, canDelete: false, self: false }
+    - { id: 38, user_role_id: 2, data_group_id: 10, canRead: true, canCreate: false, canUpdate: true, canDelete: false, self: true }
+    - { id: 39, user_role_id: 3, data_group_id: 10, canRead: true, canCreate: false, canUpdate: true, canDelete: false, self: false }
+    - { id: 40, user_role_id: 3, data_group_id: 10, canRead: true, canCreate: false, canUpdate: true, canDelete: false, self: true }
+    - { id: 41, user_role_id: 1, data_group_id: 11, canRead: true, canCreate: false, canUpdate: true, canDelete: false, self: false }
+    - { id: 42, user_role_id: 2, data_group_id: 11, canRead: true, canCreate: false, canUpdate: false, canDelete: false, self: true }
+    - { id: 43, user_role_id: 3, data_group_id: 11, canRead: true, canCreate: false, canUpdate: false, canDelete: false, self: false }
+    - { id: 44, user_role_id: 3, data_group_id: 11, canRead: true, canCreate: false, canUpdate: false, canDelete: false, self: true }
+    - { id: 45, user_role_id: 1, data_group_id: 12, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 46, user_role_id: 2, data_group_id: 12, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 47, user_role_id: 3, data_group_id: 12, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 48, user_role_id: 3, data_group_id: 12, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 49, user_role_id: 1, data_group_id: 13, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 50, user_role_id: 2, data_group_id: 13, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 51, user_role_id: 3, data_group_id: 13, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 52, user_role_id: 3, data_group_id: 13, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 53, user_role_id: 1, data_group_id: 14, canRead: true, canCreate: false, canUpdate: true, canDelete: false, self: false }
+    - { id: 54, user_role_id: 2, data_group_id: 14, canRead: true, canCreate: false, canUpdate: true, canDelete: false, self: true }
+    - { id: 55, user_role_id: 3, data_group_id: 14, canRead: true, canCreate: false, canUpdate: true, canDelete: false, self: false }
+    - { id: 56, user_role_id: 3, data_group_id: 14, canRead: true, canCreate: false, canUpdate: true, canDelete: false, self: true }
+    - { id: 57, user_role_id: 1, data_group_id: 15, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 58, user_role_id: 2, data_group_id: 15, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 59, user_role_id: 3, data_group_id: 15, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 60, user_role_id: 3, data_group_id: 15, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 61, user_role_id: 1, data_group_id: 16, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 62, user_role_id: 2, data_group_id: 16, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 63, user_role_id: 3, data_group_id: 16, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 64, user_role_id: 3, data_group_id: 16, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 65, user_role_id: 1, data_group_id: 17, canRead: true, canCreate: false, canUpdate: true, canDelete: false, self: false }
+    - { id: 66, user_role_id: 2, data_group_id: 17, canRead: true, canCreate: false, canUpdate: true, canDelete: false, self: true }
+    - { id: 67, user_role_id: 3, data_group_id: 17, canRead: true, canCreate: false, canUpdate: true, canDelete: false, self: false }
+    - { id: 68, user_role_id: 3, data_group_id: 17, canRead: true, canCreate: false, canUpdate: true, canDelete: false, self: true }
+    - { id: 69, user_role_id: 1, data_group_id: 18, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 70, user_role_id: 2, data_group_id: 18, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 71, user_role_id: 3, data_group_id: 18, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 72, user_role_id: 3, data_group_id: 18, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 73, user_role_id: 1, data_group_id: 19, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 74, user_role_id: 2, data_group_id: 19, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 75, user_role_id: 3, data_group_id: 19, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 76, user_role_id: 3, data_group_id: 19, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 77, user_role_id: 1, data_group_id: 20, canRead: true, canCreate: false, canUpdate: true, canDelete: false, self: false }
+    - { id: 78, user_role_id: 2, data_group_id: 20, canRead: true, canCreate: false, canUpdate: true, canDelete: false, self: true }
+    - { id: 79, user_role_id: 3, data_group_id: 20, canRead: true, canCreate: false, canUpdate: true, canDelete: false, self: false }
+    - { id: 80, user_role_id: 3, data_group_id: 20, canRead: true, canCreate: false, canUpdate: true, canDelete: false, self: true }
+    - { id: 81, user_role_id: 1, data_group_id: 21, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 82, user_role_id: 2, data_group_id: 21, canRead: true, canCreate: false, canUpdate: false, canDelete: false, self: true }
+    - { id: 83, user_role_id: 3, data_group_id: 21, canRead: true, canCreate: false, canUpdate: false, canDelete: false, self: true }
+    - { id: 84, user_role_id: 1, data_group_id: 22, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 85, user_role_id: 2, data_group_id: 22, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 86, user_role_id: 3, data_group_id: 22, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 87, user_role_id: 3, data_group_id: 22, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 88, user_role_id: 1, data_group_id: 23, canRead: true, canCreate: false, canUpdate: true, canDelete: false, self: false }
+    - { id: 89, user_role_id: 2, data_group_id: 23, canRead: true, canCreate: false, canUpdate: true, canDelete: false, self: true }
+    - { id: 90, user_role_id: 3, data_group_id: 23, canRead: true, canCreate: false, canUpdate: true, canDelete: false, self: false }
+    - { id: 91, user_role_id: 3, data_group_id: 23, canRead: true, canCreate: false, canUpdate: true, canDelete: false, self: true }
+    - { id: 92, user_role_id: 1, data_group_id: 24, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 93, user_role_id: 2, data_group_id: 24, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 94, user_role_id: 3, data_group_id: 24, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 95, user_role_id: 3, data_group_id: 24, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 96, user_role_id: 1, data_group_id: 25, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 97, user_role_id: 2, data_group_id: 25, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 98, user_role_id: 3, data_group_id: 25, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 99, user_role_id: 3, data_group_id: 25, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 100, user_role_id: 1, data_group_id: 26, canRead: true, canCreate: false, canUpdate: true, canDelete: false, self: false }
+    - { id: 101, user_role_id: 2, data_group_id: 26, canRead: true, canCreate: false, canUpdate: true, canDelete: false, self: true }
+    - { id: 102, user_role_id: 3, data_group_id: 26, canRead: true, canCreate: false, canUpdate: true, canDelete: false, self: false }
+    - { id: 103, user_role_id: 3, data_group_id: 26, canRead: true, canCreate: false, canUpdate: true, canDelete: false, self: true }
+    - { id: 104, user_role_id: 1, data_group_id: 27, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 105, user_role_id: 2, data_group_id: 27, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 106, user_role_id: 3, data_group_id: 27, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 107, user_role_id: 3, data_group_id: 27, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 108, user_role_id: 1, data_group_id: 28, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 109, user_role_id: 2, data_group_id: 28, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 110, user_role_id: 3, data_group_id: 28, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 111, user_role_id: 3, data_group_id: 28, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 112, user_role_id: 1, data_group_id: 29, canRead: true, canCreate: false, canUpdate: true, canDelete: false, self: false }
+    - { id: 113, user_role_id: 2, data_group_id: 29, canRead: true, canCreate: false, canUpdate: true, canDelete: false, self: true }
+    - { id: 114, user_role_id: 3, data_group_id: 29, canRead: true, canCreate: false, canUpdate: true, canDelete: false, self: false }
+    - { id: 115, user_role_id: 3, data_group_id: 29, canRead: true, canCreate: false, canUpdate: true, canDelete: false, self: true }
+    - { id: 116, user_role_id: 1, data_group_id: 30, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 117, user_role_id: 2, data_group_id: 30, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 118, user_role_id: 3, data_group_id: 30, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 119, user_role_id: 3, data_group_id: 30, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 120, user_role_id: 1, data_group_id: 31, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 121, user_role_id: 2, data_group_id: 31, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 122, user_role_id: 3, data_group_id: 31, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 123, user_role_id: 3, data_group_id: 31, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 124, user_role_id: 1, data_group_id: 32, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 125, user_role_id: 2, data_group_id: 32, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 126, user_role_id: 3, data_group_id: 32, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 127, user_role_id: 3, data_group_id: 32, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 128, user_role_id: 1, data_group_id: 33, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 129, user_role_id: 2, data_group_id: 33, canRead: true, canCreate: false, canUpdate: false, canDelete: false, self: true }
+    - { id: 130, user_role_id: 3, data_group_id: 33, canRead: true, canCreate: false, canUpdate: false, canDelete: false, self: true }
+    - { id: 131, user_role_id: 1, data_group_id: 34, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 132, user_role_id: 2, data_group_id: 34, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 133, user_role_id: 3, data_group_id: 34, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 134, user_role_id: 3, data_group_id: 34, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 135, user_role_id: 1, data_group_id: 35, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 136, user_role_id: 2, data_group_id: 35, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 137, user_role_id: 3, data_group_id: 35, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 138, user_role_id: 3, data_group_id: 35, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 139, user_role_id: 1, data_group_id: 36, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 140, user_role_id: 2, data_group_id: 36, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 141, user_role_id: 3, data_group_id: 36, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 142, user_role_id: 3, data_group_id: 36, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 143, user_role_id: 1, data_group_id: 37, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 144, user_role_id: 2, data_group_id: 37, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 145, user_role_id: 3, data_group_id: 37, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 146, user_role_id: 3, data_group_id: 37, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 147, user_role_id: 1, data_group_id: 38, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 148, user_role_id: 2, data_group_id: 38, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 149, user_role_id: 3, data_group_id: 38, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 150, user_role_id: 3, data_group_id: 38, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 151, user_role_id: 1, data_group_id: 39, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 152, user_role_id: 2, data_group_id: 39, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 153, user_role_id: 3, data_group_id: 39, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: false }
+    - { id: 154, user_role_id: 3, data_group_id: 39, canRead: true, canCreate: true, canUpdate: true, canDelete: true, self: true }
+    - { id: 155, user_role_id: 1, data_group_id: 40, canRead: true, canCreate: false, canUpdate: false, canDelete: false, self: false }
+    - { id: 156, user_role_id: 2, data_group_id: 40, canRead: true, canCreate: false, canUpdate: false, canDelete: false, self: true }
+    - { id: 157, user_role_id: 2, data_group_id: 40, canRead: true, canCreate: false, canUpdate: false, canDelete: false, self: false }
+    - { id: 158, user_role_id: 1, data_group_id: 41, canRead: true, canCreate: false, canUpdate: false, canDelete: false, self: false }
+    - { id: 159, user_role_id: 2, data_group_id: 41, canRead: true, canCreate: false, canUpdate: false, canDelete: false, self: true }
+    - { id: 160, user_role_id: 2, data_group_id: 41, canRead: true, canCreate: false, canUpdate: false, canDelete: false, self: false }
+    - { id: 161, user_role_id: 1, data_group_id: 42, canRead: true, canCreate: false, canUpdate: false, canDelete: false, self: false }
+    - { id: 162, user_role_id: 2, data_group_id: 42, canRead: true, canCreate: false, canUpdate: false, canDelete: false, self: true }
+    - { id: 163, user_role_id: 2, data_group_id: 42, canRead: true, canCreate: false, canUpdate: false, canDelete: false, self: false }
+Education:
+    - { id: 1, name: 'High School Diploma' }
+    - { id: 2, name: 'Bachelor''s Degree' }
+Skill:
+    - { id: 1, name: Java, description: null }
+    - { id: 2, name: Communication, description: null }
+License:
+    - { id: 1, name: CCNA }
+TerminationReason:
+    - { id: 1, name: Other }
+    - { id: 2, name: Retired }
+    - { id: 3, name: 'Contract Not Renewed' }
+    - { id: 4, name: 'Resigned - Company Requested' }
+    - { id: 5, name: 'Resigned - Self Proposed' }
+    - { id: 6, name: Resigned }
+    - { id: 7, name: Deceased }
+    - { id: 8, name: Dismissed }
+    - { id: 9, name: 'Laid-off' }
+    - { id: 10, name: 'Physically Disabled/Compensated' }
+ReportingMethod:
+    - { id: 1, name: Direct }
+    - { id: 2, name: Indirect }
+CustomField: []
+ReportGroup:
+    - { id: 3, name: pim, coreSql: '' }
+DisplayFieldGroup:
+    - { id: 16, name: 'Custom Fields', isList: false, report_group_id: 3 }
+DisplayField: []
+I18NLanguage:
+    - { id: 1, name: 'English (United States)', code: en_US, enabled: true, added: true }
+    - { id: 2, name: Deutsch, code: de, enabled: true, added: true }
+    - { id: 3, name: Français, code: fr, enabled: true, added: true }
+I18NTranslation: []
