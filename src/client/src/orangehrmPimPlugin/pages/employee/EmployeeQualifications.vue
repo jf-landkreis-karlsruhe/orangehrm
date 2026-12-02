@@ -11,11 +11,7 @@
     ></employee-work-experience>
     <employee-education :employee-id="empNumber"></employee-education>
     <employee-skills :employee-id="empNumber"></employee-skills>
-    <employee-languages
-      :employee-id="empNumber"
-      :fluencies="fluencies"
-      :competencies="competencies"
-    ></employee-languages>
+    <!-- Fork: languages section hidden, docs/specs/2026-12-01-unused-fields -->
     <employee-license :employee-id="empNumber"></employee-license>
   </edit-employee-layout>
 </template>
@@ -24,7 +20,6 @@
 import EditEmployeeLayout from '@/orangehrmPimPlugin/components/EditEmployeeLayout';
 import EmployeeSkills from '@/orangehrmPimPlugin/components/EmployeeSkills';
 import EmployeeEducation from '@/orangehrmPimPlugin/components/EmployeeEducation';
-import EmployeeLanguages from '@/orangehrmPimPlugin/components/EmployeeLanguages';
 import EmployeeWorkExperience from '@/orangehrmPimPlugin/components/EmployeeWorkExperience';
 import EmployeeLicense from '@/orangehrmPimPlugin/components/EmployeeLicense';
 
@@ -33,7 +28,6 @@ export default {
     'edit-employee-layout': EditEmployeeLayout,
     'employee-skills': EmployeeSkills,
     'employee-education': EmployeeEducation,
-    'employee-languages': EmployeeLanguages,
     'employee-work-experience': EmployeeWorkExperience,
     'employee-license': EmployeeLicense,
   },

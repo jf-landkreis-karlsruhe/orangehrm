@@ -42,13 +42,7 @@
               :rules="rules.institute"
             />
           </oxd-grid-item>
-          <oxd-grid-item>
-            <oxd-input-field
-              v-model="education.major"
-              :label="$t('pim.major_specialization')"
-              :rules="rules.major"
-            />
-          </oxd-grid-item>
+          <!-- Fork: major/specialization hidden, docs/specs/2026-12-01-unused-fields -->
           <oxd-grid-item>
             <oxd-input-field
               v-model="education.year"
@@ -56,13 +50,7 @@
               :rules="rules.year"
             />
           </oxd-grid-item>
-          <oxd-grid-item>
-            <oxd-input-field
-              v-model="education.score"
-              :label="$t('pim.gpa_score')"
-              :rules="rules.score"
-            />
-          </oxd-grid-item>
+          <!-- Fork: GPA/score hidden, docs/specs/2026-12-01-unused-fields -->
         </oxd-grid>
       </oxd-form-row>
 

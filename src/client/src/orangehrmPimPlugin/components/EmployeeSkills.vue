@@ -138,11 +138,7 @@ export default {
           title: this.$t('pim.skill'),
           style: {flex: 1},
         },
-        {
-          name: 'yearsOfExperience',
-          title: this.$t('pim.years_of_experience'),
-          style: {flex: 1},
-        },
+        // Fork: years of experience column hidden, docs/specs/2026-12-01-unused-fields
         {
           name: 'actions',
           slot: 'action',

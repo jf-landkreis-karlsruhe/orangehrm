@@ -146,11 +146,7 @@ export default {
           title: this.$t('general.year'),
           style: {flex: 1},
         },
-        {
-          name: 'score',
-          title: this.$t('pim.gpa_score'),
-          style: {flex: 1},
-        },
+        // Fork: GPA/score column hidden, docs/specs/2026-12-01-unused-fields
         {
           name: 'actions',
           slot: 'action',

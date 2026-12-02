@@ -62,32 +62,7 @@
                 :disabled="!$can.update(`personal_sensitive_information`)"
               />
             </oxd-grid-item>
-            <oxd-grid-item>
-              <oxd-input-field
-                v-model="employee.otherId"
-                :label="$t('pim.other_id')"
-                :rules="rules.otherId"
-              />
-            </oxd-grid-item>
-          </oxd-grid>
-          <oxd-grid :cols="3" class="orangehrm-full-width-grid">
-            <oxd-grid-item>
-              <oxd-input-field
-                v-model="employee.drivingLicenseNo"
-                :label="$t('pim.driver_license_number')"
-                :rules="rules.drivingLicenseNo"
-                :disabled="!$can.update(`personal_sensitive_information`)"
-              />
-            </oxd-grid-item>
-            <oxd-grid-item>
-              <date-input
-                v-model="employee.drivingLicenseExpiredDate"
-                :rules="rules.drivingLicenseExpiredDate"
-                :label="$t('pim.license_expiry_date')"
-              />
-            </oxd-grid-item>
-          </oxd-grid>
-          <oxd-grid :cols="3" class="orangehrm-full-width-grid">
+            <!-- Fork: Other ID and driver's license hidden, SSN/SIN moved into this grid, docs/specs/2026-12-01-unused-fields -->
             <oxd-grid-item v-if="showSsnField">
               <oxd-input-field
                 v-model="employee.ssnNumber"
@@ -109,26 +84,7 @@
 
         <oxd-divider />
         <oxd-form-row>
-          <oxd-grid :cols="3" class="orangehrm-full-width-grid">
-            <oxd-grid-item>
-              <oxd-input-field
-                v-model="employee.nationality"
-                type="select"
-                :label="$t('general.nationality')"
-                :clear="false"
-                :options="nationalities"
-              />
-            </oxd-grid-item>
-            <oxd-grid-item>
-              <oxd-input-field
-                v-model="employee.maritalStatus"
-                type="select"
-                :label="$t('pim.marital_status')"
-                :clear="false"
-                :options="maritalStatuses"
-              />
-            </oxd-grid-item>
-          </oxd-grid>
+          <!-- Fork: nationality and marital status hidden, docs/specs/2026-12-01-unused-fields -->
           <oxd-grid :cols="3" class="orangehrm-full-width-grid">
             <oxd-grid-item>
               <date-input
@@ -138,25 +94,7 @@
                 :disabled="!$can.update(`personal_sensitive_information`)"
               />
             </oxd-grid-item>
-            <oxd-grid-item>
-              <oxd-input-group
-                :label="$t('pim.gender')"
-                :classes="{wrapper: '--gender-grouped-field'}"
-              >
-                <oxd-input-field
-                  v-model="employee.gender"
-                  type="radio"
-                  :option-label="$t('general.male')"
-                  value="1"
-                />
-                <oxd-input-field
-                  v-model="employee.gender"
-                  type="radio"
-                  :option-label="$t('general.female')"
-                  value="2"
-                />
-              </oxd-input-group>
-            </oxd-grid-item>
+            <!-- Fork: gender hidden, docs/specs/2026-12-01-unused-fields -->
           </oxd-grid>
         </oxd-form-row>
 
@@ -372,6 +310,20 @@ export default {
       this.employee.nationality = this.nationalities.find(
         (item) => item.id === data.nationality?.id,
       );
+      // Fork: the fields are hidden, so keep values outside the option lists
+      // instead of dropping them on save (docs/specs/2026-12-01-unused-fields)
+      if (!this.employee.maritalStatus && data.maritalStatus) {
+        this.employee.maritalStatus = {
+          id: data.maritalStatus,
+          label: data.maritalStatus,
+        };
+      }
+      if (!this.employee.nationality && data.nationality?.id) {
+        this.employee.nationality = {
+          id: data.nationality.id,
+          label: data.nationality.name,
+        };
+      }
     },
   },
 };
