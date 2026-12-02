@@ -144,6 +144,9 @@ $(TEST_DB_STAMP): .env
 endif
 
 test-php: $(TEST_DB_STAMP) ## Run PHPUnit (pass extra flags via ARGS=...)
+	@# Doctrine proxies live in the bind-mounted src/config/proxy, so the ones generated in the
+	@# image are shadowed; tests never auto-generate them. Regenerate so new/changed entities work.
+	@$(PHP_RUN) php bin/console orm:generate-proxies -q
 	@$(PHP_RUN) php -d memory_limit=1G ./src/vendor/bin/phpunit $(ARGS)
 
 test-js: $(JS_DEPS) ## Run Jest unit tests (pass extra flags via ARGS=...)

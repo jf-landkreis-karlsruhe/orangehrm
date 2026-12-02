@@ -37,6 +37,7 @@ use OrangeHRM\Core\Subscriber\ApiAuthorizationSubscriber;
 use OrangeHRM\Core\Subscriber\ExceptionSubscriber;
 use OrangeHRM\Core\Subscriber\GlobalConfigSubscriber;
 use OrangeHRM\Core\Subscriber\MailerSubscriber;
+use OrangeHRM\Core\Subscriber\MenuCacheVersionSubscriber;
 use OrangeHRM\Core\Subscriber\ModuleNotAvailableSubscriber;
 use OrangeHRM\Core\Subscriber\RequestBodySubscriber;
 use OrangeHRM\Core\Subscriber\RequestForwardableExceptionSubscriber;
@@ -107,6 +108,7 @@ class CorePluginConfiguration implements PluginConfigurationInterface, ConsoleCo
         $this->getEventDispatcher()->addSubscriber(new MailerSubscriber());
         $this->getEventDispatcher()->addSubscriber(new ModuleNotAvailableSubscriber());
         $this->getEventDispatcher()->addSubscriber(new GlobalConfigSubscriber());
+        $this->getEventDispatcher()->addSubscriber(new MenuCacheVersionSubscriber());
         if ($this->getConfigService()->getInstanceIdentifier() !== null) {
             $this->getEventDispatcher()->addSubscriber(new RegistrationEventPersistSubscriber());
         }
