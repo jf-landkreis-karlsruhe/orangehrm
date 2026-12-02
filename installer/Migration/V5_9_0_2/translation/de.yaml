@@ -1,0 +1,3 @@
+translations:
+    - { target: Lehrgang, unitId: level, group: general }
+    - { target: Bezeichnung (bei Sonstiger Lehrgang), unitId: institute, group: pim }

@@ -20,7 +20,7 @@
 namespace OrangeHRM\Tests\Core\Migration;
 
 use OrangeHRM\Config\Config;
-use OrangeHRM\Installer\Migration\V5_9_0_1\Migration;
+use OrangeHRM\Installer\Migration\V5_9_0_2\Migration;
 use OrangeHRM\Installer\Util\AppSetupUtility;
 use OrangeHRM\Installer\Util\V1\AbstractMigration;
 use OrangeHRM\Tests\Util\TestCase;
@@ -48,9 +48,9 @@ class MigrationMapTest extends TestCase
         return $classes;
     }
 
-    public function testLastMigrationIsGrundkonfiguration(): void
+    public function testLastMigrationIsUnusedFieldsLabels(): void
     {
-        $this->assertSame('5.9.0.1', $this->getLastMapKey());
+        $this->assertSame('5.9.0.2', $this->getLastMapKey());
         $this->assertSame(Migration::class, $this->getLastMigrationClass());
     }
 
@@ -68,5 +68,11 @@ class MigrationMapTest extends TestCase
     {
         $keys = array_keys(AppSetupUtility::MIGRATIONS_MAP);
         $this->assertGreaterThan(array_search('5.9', $keys, true), array_search('5.9.0.1', $keys, true));
+        $this->assertGreaterThan(array_search('5.9.0.1', $keys, true), array_search('5.9.0.2', $keys, true));
+    }
+
+    public function testUpgradeFromGrundkonfigurationRunsOnlyUnusedFieldsLabels(): void
+    {
+        $this->assertSame(['5.9.0.2'], (new AppSetupUtility())->getVersionsInRange('5.9.0.1', null, false));
     }
 }

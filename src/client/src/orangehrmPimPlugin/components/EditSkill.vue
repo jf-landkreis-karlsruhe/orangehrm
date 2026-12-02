@@ -35,13 +35,7 @@
               disabled
             />
           </oxd-grid-item>
-          <oxd-grid-item>
-            <oxd-input-field
-              v-model="skill.yearsOfExperience"
-              :label="$t('pim.years_of_experience')"
-              :rules="rules.yearsOfExperience"
-            />
-          </oxd-grid-item>
+          <!-- Fork: years of experience hidden, docs/specs/2026-12-01-unused-fields -->
         </oxd-grid>
       </oxd-form-row>
 
